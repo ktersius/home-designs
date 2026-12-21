@@ -1,0 +1,87 @@
+# Patio site survey | Existing surfaces only. Keep proposed finishes in the design model.
+units: mm
+sources:
+  model: ../models/Patio-v20.html
+  field_notes: ../archive/Patio-drop-points.svg
+
+# Plan origin and height zero are different physical points.
+coordinates:
+  plan_origin: Inside house corner by the white peg
+  x: Right along the long house wall towards the downpipe
+  y: Out from the long wall towards the angled concrete path
+  z: Positive upwards from the existing path concrete at A
+  ruler: Vertical distance down from the laser beam to the surface
+  level_formula: z = beam_z - reading
+
+site_plan:
+  # Model 20 dimensions in plan. Depths run perpendicular to the long wall.
+  house_wall_span: 6250
+  left_wall_to_path: 4155
+  right_end_to_path: 3530
+  path_edge:
+    A: {x: 0, y: 4155, location: Bottom-left concrete}
+    D: {x: 6250, y: 3530, location: Bottom-right concrete at the white stake}
+    depth_difference_in_plan: 625  # Horizontal offset, separate from vertical fall.
+    assumed_shape: Straight between endpoints
+
+# Use this setup for the measured path fall. A is concrete, before any timber.
+ground_setup:
+  beam_z: 40
+  readings:
+    A: {reading: 40, z: 0}
+    D: {reading: 330, z: -290}
+
+earlier_setup:
+  beam_z_estimate: 130
+  basis: Assumes the 420 reading at the stake was taken on the same D surface as the ground setup. 420 - 290 = 130.
+  # Readings are approximate. All z estimates below depend on that common point.
+  readings:
+    white_peg:
+      location: Soil at the inside house corner
+      reading: 130
+      z_estimate: 0
+    downpipe:
+      location: Soil by the downpipe at the right end of the long wall
+      reading: 305
+      z_estimate: -175
+    stair_start:
+      location: Concrete beside the blue pot at the foot of the stairs
+      reading: 415
+      z_estimate: -285
+    right_stake:
+      location: Bottom-right white stake at D
+      reading: 420
+      z_estimate: -290
+    left_soil:
+      location: Soil near bottom left, exact position unknown. Separate from A.
+      reading: 380
+      z_estimate: -250
+
+# Positive fall means the second point is lower. These are endpoint differences.
+falls:
+  path:
+    setup: ground_setup
+    from: A
+    to: D
+    fall: 290
+  soil_along_house:
+    setup: earlier_setup
+    from: white_peg
+    to: downpipe
+    fall: 175
+  downpipe_soil_to_stair_concrete:
+    setup: earlier_setup
+    from: downpipe
+    to: stair_start
+    fall: 110
+  stair_concrete_to_stake:
+    setup: earlier_setup
+    from: stair_start
+    to: right_stake
+    fall: 5
+
+verification:
+  - Confirm the earlier beam datum before using the estimated levels for set-out.
+  - The first stair tread and existing soil level at the stair end are unmeasured.
+  - B and C are interpolated garden corners. Their positions depend on the design.
+  - A laser placed on a sleeper needs a new beam height relative to the concrete at A.
