@@ -1,0 +1,13 @@
+Edit the first image into a convincing daylight photograph of this exact finished patio. Return one image at the original aspect ratio and framing.
+
+Image 1 — Model19-site.png — is the base image. Keep the camera fixed. Preserve the house, windows, vents, stairs, blue pot, paths and foliage. Leave the existing photographic background untouched. Restrict edits to the rendered patio, timber, beds and their contact shadows.
+
+Image 2 — paver-stain-sample.webp — is a close-up material sample. Use its four stained areas separately. Match each existing slab to the closest sample colour, keeping the colour placement in Image 1. Use warm terracotta, slate blue-grey, smoky olive-charcoal and copper with dark umber accents. Give each slab ONE dominant finish across its entire face. Never reproduce the sample's four sections, straight test boundaries, surrounding weeds or gravel on a slab.
+
+Keep every grout line, cut edge and sleeper corner at its original pixel position. Preserve the 9 by 5 main field of 600 mm square pavers, narrow 10 mm joints, single drop to the L-shaped landing, both entrances, tapered front bed and narrow stair-side bed. Keep timber continuous along the paths. Retain the exact visible step height and corner joints. Do not straighten the perspective, move the beds, add steps or change the paving pattern.
+
+Bring the sample's shallow riven relief to life with irregular ridges, fine concrete pores and subtle acid-stain variation. Vary the relief from slab to slab without repeating the same marks. Keep the surface dry with a soft satin sheen on raised areas. Avoid deep cracks, glossy reflections and exaggerated orange saturation.
+
+Match the sharpness, grain and exposure of the existing concrete path. Carry the existing tree shadows across the paving and timber in the same direction. Add fine contact shadows in recessed joints, under the sleeper edges and around plants. Show natural timber grain, slight colour variation and believable end grain at cuts. Keep the garden planting low and irregular.
+
+Before returning the photograph, compare it with Image 1. The front sleeper corners, landing joints and stair post should align exactly when the two images are overlaid. If a texture change would shift an edge, keep the original edge. No text, furniture, people or new objects.
