@@ -16,13 +16,17 @@ Download [Patio-v20.html](models/Patio-v20.html) and open it locally in a browse
 
 ## Blender renders
 
+![Existing wall-mounted downpipe above the lowered stair garden](renders/Model20-2pct-downpipe.png)
+
+The 2% Blender file opens on frame 4 with the existing downpipe and wall clips visible. Use frame 1 for the courtyard and frame 3 for the stair landing.
+
 [Courtyard overview](renders/Model20-2pct-courtyard.png) · [Stair detail](renders/Model20-2pct-stairs.png)
 
 ![Lowered garden beside the stair landing](renders/Model20-2pct-stairs.png)
 
 The 685 × 2,155 mm bed falls 150 mm from the house to the stairs. Relative to path concrete A, the model uses −175 mm at the house and −325 mm at the stairs. The latter is a design target 40 mm below the estimated stair concrete level of −285 mm. Verify the [site readings](references/dimensions.yaml) and first tread before building.
 
-The revised model stacks H, S, T and the last 610 mm of F. The [original pipe concept](renders/Model20-cutaway.png) conflicts with the full-width end sleeper and is hidden in the revised model. The outlet is unresolved.
+The revised model stacks H, S, T and the last 610 mm of F. The [proposed low return pipe](renders/Model20-cutaway.png) conflicts with the full-width end sleeper and is hidden in the revised model. The outlet is unresolved.
 
 ### Model 19 overview
 
