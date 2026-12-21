@@ -4392,7 +4392,7 @@ ${bar(top,far,0,"#087a71")}${b.extra?bar(top,far,200,"#78442d"):""}
 <text x="21" y="134">Soil ${ta(wall)}</text><text x="235" y="134" text-anchor="end">Soil ${ta(end)}</text>
 <text x="16" y="158">750 + 1,405 mm along the garden</text><text x="16" y="176">Vertical scale enlarged · concrete = 0</text></svg>`;
 Se("checkBed").innerHTML=`<b>${b.extra?"Two courses · 400 mm":"One course · 200 mm"}</b><br>At the bed end, S stands ${round(far-end)} mm above soil. T follows the entry, ${ta(low)} mm at the concrete side and ${ta(inner)} mm at S.<br>${depth<deep?"Timber falls short by ":"Minimum depth below soil is "}${round(Math.abs(depth-deep))} mm along the bed.${end>=0?" Check soil height against concrete.":""} <br>Check the step between entry and concrete. This model leaves it in place.`;
-Se("tenth").hidden=!b.extra
+
 }
 function cutPlan(boards){
  const cuts=Object.entries(boards).map(([id,p])=>{
