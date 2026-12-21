@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1790" width="1240" height="1790" font-family="DejaVu Sans, sans-serif"><title>Patio and garden | Footpath drop points</title><desc>Measured fall of 290 mm across 6250 mm. Two garden corners estimated by straight interpolation. Heights in millimetres relative to the left footpath.</desc>
+<rect x="0" y="0" width="1240" height="1790" rx="0" fill="#fff"/>
+<text x="64" y="62" fill="#183343" font-size="42" text-anchor="start" font-weight="700" transform="rotate(0 64 62)">Patio &amp; garden</text>
+<text x="1176" y="58" fill="#006d67" font-size="19" text-anchor="end" font-weight="700" transform="rotate(0 1176 58)">FOOTPATH LEVELS   /   13</text>
+<text x="65" y="104" fill="#496273" font-size="22" text-anchor="start" font-weight="400" transform="rotate(0 65 104)">290 mm fall from left to right   •   4.64% average across 6,250 mm   •   All dimensions in mm</text>
+<path d="M64,132 L1176,132" stroke="#ccd7da" stroke-width="2" stroke-dasharray="none"/>
+<path d="M120,181 L1120,181" stroke="#496273" stroke-width="2" stroke-dasharray="none"/>
+<path d="M120,169 L120,196" stroke="#496273" stroke-width="2" stroke-dasharray="none"/>
+<path d="M1120,169 L1120,196" stroke="#496273" stroke-width="2" stroke-dasharray="none"/>
+<rect x="543" y="163" width="154" height="34" rx="0" fill="white"/>
+<text x="620" y="188" fill="#183343" font-size="24" text-anchor="middle" font-weight="700" transform="rotate(0 620 188)">6,250</text>
+<rect x="95" y="212" width="1025" height="48" rx="0" fill="#183343"/>
+<rect x="95" y="258" width="25" height="667" rx="0" fill="#183343"/>
+<text x="620" y="244" fill="white" font-size="21" text-anchor="middle" font-weight="700" transform="rotate(0 620 244)">HOUSE WALL</text>
+<path d="M65,260 L65,924.8000000000001" stroke="#496273" stroke-width="2" stroke-dasharray="none"/>
+<path d="M56,260 L74,260" stroke="#496273" stroke-width="2" stroke-dasharray="none"/>
+<path d="M56,924.8000000000001 L74,924.8000000000001" stroke="#496273" stroke-width="2" stroke-dasharray="none"/>
+<rect x="47" y="538.4000000000001" width="36" height="108" rx="0" fill="white"/>
+<text x="72" y="592.4000000000001" fill="#183343" font-size="21" text-anchor="middle" font-weight="600" transform="rotate(-90 72 592.4000000000001)">4,155</text>
+<path d="M1160,260 L1160,824.8000000000001" stroke="#496273" stroke-width="2" stroke-dasharray="none"/>
+<path d="M1151,260 L1169,260" stroke="#496273" stroke-width="2" stroke-dasharray="none"/>
+<path d="M1151,824.8000000000001 L1169,824.8000000000001" stroke="#496273" stroke-width="2" stroke-dasharray="none"/>
+<rect x="1142" y="488.4000000000001" width="36" height="108" rx="0" fill="white"/>
+<text x="1167" y="542.4000000000001" fill="#183343" font-size="21" text-anchor="middle" font-weight="600" transform="rotate(-90 1167 542.4000000000001)">3,530</text>
+<polygon points="120.0,260 1120.0,260 1120.0,824.8000000000001 120.0,924.8000000000001" fill="#96abb4"/>
+<rect x="120.8" y="260.8" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="120.8" y="358.4" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="120.8" y="456.0" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="120.8" y="553.6" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="120.8" y="651.2" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="218.4" y="260.8" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="218.4" y="358.4" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="218.4" y="456.0" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="218.4" y="553.6" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="218.4" y="651.2" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="316.0" y="260.8" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="316.0" y="358.4" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="316.0" y="456.0" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="316.0" y="553.6" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="316.0" y="651.2" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="413.6" y="260.8" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="413.6" y="358.4" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="413.6" y="456.0" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="413.6" y="553.6" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="413.6" y="651.2" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="511.2" y="260.8" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="511.2" y="358.4" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="511.2" y="456.0" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="511.2" y="553.6" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="511.2" y="651.2" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="608.8" y="260.8" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="608.8" y="358.4" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="608.8" y="456.0" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="608.8" y="553.6" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="608.8" y="651.2" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="706.4" y="260.8" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="706.4" y="358.4" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="706.4" y="456.0" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="706.4" y="553.6" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="706.4" y="651.2" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="804.0" y="260.8" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="804.0" y="358.4" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="804.0" y="456.0" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="804.0" y="553.6" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="804.0" y="651.2" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="901.6" y="260.8" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="901.6" y="358.4" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="901.6" y="456.0" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="901.6" y="553.6" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="901.6" y="651.2" width="96" height="96" rx="0" fill="#dce6eb"/>
+<rect x="120.8" y="748.8" width="96" height="96" rx="0" fill="#dce6eb"/>
+<polygon points="120.8,846.4 216.8,846.4 216.8,902.12 120.8,911.72" fill="#dce6eb"/>
+<rect x="218.4" y="748.8" width="96" height="96" rx="0" fill="#dce6eb"/>
+<polygon points="218.4,846.4 314.4,846.4 314.4,892.36 218.4,901.96" fill="#dce6eb"/>
+<rect x="1011.2" y="617.6" width="96" height="70" rx="0" fill="#c4ddd9"/>
+<rect x="1011.2" y="689.2" width="96" height="70" rx="0" fill="#c4ddd9"/>
+<polygon points="804.0,760.8 871.466672,760.8 871.466672,836.6533328 804.0,843.4" fill="#c4ddd9"/>
+<polygon points="873.0666719999999,760.8 940.5333439999999,760.8 940.5333439999999,829.7466656 873.0666719999999,836.4933328" fill="#c4ddd9"/>
+<polygon points="942.133344,760.8 1009.6000159999999,760.8 1009.6000159999999,822.8399984 942.133344,829.5866656" fill="#c4ddd9"/>
+<polygon points="1011.2,760.8 1107.2,760.8 1107.2,813.08 1011.2,822.6800000000001" fill="#c4ddd9"/>
+<rect x="998.4" y="260" width="121.6" height="356.8" rx="0" fill="#ae744a"/>
+<rect x="1010.4" y="260" width="109.6" height="344.8" rx="0" fill="#c8ddbd"/>
+<rect x="998.4" y="616.8" width="12" height="143.2" rx="0" fill="#ae744a"/>
+<rect x="1108.0" y="616.8" width="12" height="208.0000000000001" rx="0" fill="#ae744a"/>
+<rect x="315.20000000000005" y="748.0" width="695.2" height="12" rx="0" fill="#ae744a"/>
+<polygon points="315.20000000000005,760.0 803.2,760.0 803.2,856.48 315.20000000000005,905.28" fill="#ae744a"/>
+<polygon points="327.20000000000005,760.0 791.2,760.0 791.2,857.6800000000001 327.20000000000005,904.08" fill="#c8ddbd"/>
+<polygon points="120.0,912.8000000000001 1120.0,812.8000000000001 1120.0,824.8000000000001 120.0,924.8000000000001" fill="#ae744a"/>
+<polygon points="120.0,924.8000000000001 1120.0,824.8000000000001 1120.0,894.8000000000001 120.0,994.8000000000001" fill="#e6e3dd"/>
+<path d="M120,924.8000000000001 L1120,824.8000000000001" stroke="#183343" stroke-width="3" stroke-dasharray="none"/>
+<text x="1065" y="446" fill="#183343" font-size="20" text-anchor="middle" font-weight="700" transform="rotate(-90 1065 446)">STAIRS GARDEN</text>
+<text x="555" y="802" fill="#183343" font-size="23" text-anchor="middle" font-weight="700" transform="rotate(0 555 802)">FRONT GARDEN</text>
+<text x="555" y="833" fill="#183343" font-size="20" text-anchor="middle" font-weight="400" transform="rotate(0 555 833)">3,050 wide</text>
+<text x="619" y="920" fill="#496273" font-size="21" text-anchor="middle" font-weight="700" transform="rotate(-5.71 619 920)">EXISTING FOOTPATH</text>
+<rect x="374" y="435" width="370" height="108" rx="10" fill="white"/>
+<text x="559" y="479" fill="#183343" font-size="24" text-anchor="middle" font-weight="700" transform="rotate(0 559 479)">MAIN PATIO</text>
+<text x="559" y="516" fill="#183343" font-size="23" text-anchor="middle" font-weight="400" transform="rotate(0 559 516)">5,490 × 3,050</text>
+<text x="146" y="303" fill="#a75a27" font-size="20" text-anchor="start" font-weight="700" transform="rotate(0 146 303)">White peg  ≈130</text>
+<text x="974" y="303" fill="#a75a27" font-size="20" text-anchor="end" font-weight="700" transform="rotate(0 974 303)">Downpipe  ≈305</text>
+<text x="553" y="344" fill="#a75a27" font-size="18" text-anchor="middle" font-weight="400" transform="rotate(0 553 344)">Earlier laser readings to soil along the house wall</text>
+<text x="217" y="804" fill="#183343" font-size="20" text-anchor="middle" font-weight="700" transform="rotate(0 217 804)">Left entry</text>
+<text x="927" y="799" fill="#183343" font-size="19" text-anchor="middle" font-weight="700" transform="rotate(0 927 799)">Right entry</text>
+<circle cx="120.0" cy="924.8000000000001" r="19" fill="#006d67" stroke="white" stroke-width="3"/>
+<text x="120.0" y="931.8000000000001" fill="white" font-size="20" text-anchor="middle" font-weight="700" transform="rotate(0 120.0 931.8000000000001)">A</text>
+<path d="M120.0,945.8000000000001 L120.0,1007" stroke="#92a5ab" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="120.0" y="1037" fill="#006d67" font-size="24" text-anchor="middle" font-weight="700" transform="rotate(0 120.0 1037)">0 mm</text>
+<circle cx="315.20000000000005" cy="905.28" r="19" fill="#235dac" stroke="white" stroke-width="3"/>
+<text x="315.20000000000005" y="912.28" fill="white" font-size="20" text-anchor="middle" font-weight="700" transform="rotate(0 315.20000000000005 912.28)">B</text>
+<path d="M315.20000000000005,926.28 L315.20000000000005,1007" stroke="#92a5ab" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="315.20000000000005" y="1037" fill="#235dac" font-size="24" text-anchor="middle" font-weight="700" transform="rotate(0 315.20000000000005 1037)">−57 mm</text>
+<circle cx="803.2" cy="856.48" r="19" fill="#235dac" stroke="white" stroke-width="3"/>
+<text x="803.2" y="863.48" fill="white" font-size="20" text-anchor="middle" font-weight="700" transform="rotate(0 803.2 863.48)">C</text>
+<path d="M803.2,877.48 L803.2,1007" stroke="#92a5ab" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="803.2" y="1037" fill="#235dac" font-size="24" text-anchor="middle" font-weight="700" transform="rotate(0 803.2 1037)">−198 mm</text>
+<circle cx="1120.0" cy="824.8000000000001" r="19" fill="#006d67" stroke="white" stroke-width="3"/>
+<text x="1120.0" y="831.8000000000001" fill="white" font-size="20" text-anchor="middle" font-weight="700" transform="rotate(0 1120.0 831.8000000000001)">D</text>
+<path d="M1120.0,845.8000000000001 L1120.0,1007" stroke="#92a5ab" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1120.0" y="1037" fill="#006d67" font-size="24" text-anchor="middle" font-weight="700" transform="rotate(0 1120.0 1037)">−290 mm</text>
+<text x="65" y="1100" fill="#183343" font-size="30" text-anchor="start" font-weight="700" transform="rotate(0 65 1100)">Front elevation</text>
+<text x="1176" y="1100" fill="#496273" font-size="19" text-anchor="end" font-weight="400" transform="rotate(0 1176 1100)">Vertical scale enlarged 3×</text>
+<path d="M120.0,1132 L120.0,1360" stroke="#bbc8ce" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="217.60000000000002" y="1150" fill="#183343" font-size="20" text-anchor="middle" font-weight="700" transform="rotate(0 217.60000000000002 1150)">1,220</text>
+<path d="M315.20000000000005,1132 L315.20000000000005,1360" stroke="#bbc8ce" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="559.2" y="1150" fill="#183343" font-size="20" text-anchor="middle" font-weight="700" transform="rotate(0 559.2 1150)">3,050</text>
+<path d="M803.2,1132 L803.2,1360" stroke="#bbc8ce" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="961.6" y="1150" fill="#183343" font-size="20" text-anchor="middle" font-weight="700" transform="rotate(0 961.6 1150)">1,980</text>
+<path d="M1120.0,1132 L1120.0,1360" stroke="#bbc8ce" stroke-width="1.5" stroke-dasharray="5 5"/>
+<path d="M120,1204 L1120,1343.2" stroke="#183343" stroke-width="5" stroke-dasharray="none"/>
+<path d="M120,1156 L1120,1295.2" stroke="#ae744a" stroke-width="6" stroke-dasharray="none"/>
+<circle cx="120.0" cy="1204.0" r="19" fill="#006d67" stroke="white" stroke-width="3"/>
+<text x="120.0" y="1211.0" fill="white" font-size="20" text-anchor="middle" font-weight="700" transform="rotate(0 120.0 1211.0)">A</text>
+<circle cx="315.20000000000005" cy="1231.17184" r="19" fill="#235dac" stroke="white" stroke-width="3"/>
+<text x="315.20000000000005" y="1238.17184" fill="white" font-size="20" text-anchor="middle" font-weight="700" transform="rotate(0 315.20000000000005 1238.17184)">B</text>
+<circle cx="803.2" cy="1299.10144" r="19" fill="#235dac" stroke="white" stroke-width="3"/>
+<text x="803.2" y="1306.10144" fill="white" font-size="20" text-anchor="middle" font-weight="700" transform="rotate(0 803.2 1306.10144)">C</text>
+<circle cx="1120.0" cy="1343.2" r="19" fill="#006d67" stroke="white" stroke-width="3"/>
+<text x="1120.0" y="1350.2" fill="white" font-size="20" text-anchor="middle" font-weight="700" transform="rotate(0 1120.0 1350.2)">D</text>
+<path d="M67,1388 L111,1388" stroke="#ae744a" stroke-width="6" stroke-dasharray="none"/>
+<text x="126" y="1395" fill="#183343" font-size="20" text-anchor="start" font-weight="400" transform="rotate(0 126 1395)">Sleeper top (+100)</text>
+<path d="M403,1388 L447,1388" stroke="#183343" stroke-width="5" stroke-dasharray="none"/>
+<text x="462" y="1395" fill="#183343" font-size="20" text-anchor="start" font-weight="400" transform="rotate(0 462 1395)">Path</text>
+<text x="688" y="1395" fill="#006d67" font-size="20" text-anchor="start" font-weight="700" transform="rotate(0 688 1395)">A, D   Measured</text>
+<text x="1175" y="1395" fill="#235dac" font-size="20" text-anchor="end" font-weight="700" transform="rotate(0 1175 1395)">B, C   Estimated</text>
+<rect x="60" y="1420" width="1120" height="186" rx="10" fill="#eef4f5"/>
+<text x="80" y="1586" fill="#183343" font-size="21" text-anchor="start" font-weight="700" transform="rotate(0 80 1586)">Laser to concrete</text>
+<text x="419" y="1586" fill="#006d67" font-size="22" text-anchor="middle" font-weight="700" transform="rotate(0 419 1586)">40</text>
+<text x="634" y="1586" fill="#235dac" font-size="22" text-anchor="middle" font-weight="700" transform="rotate(0 634 1586)">97</text>
+<text x="849" y="1586" fill="#235dac" font-size="22" text-anchor="middle" font-weight="700" transform="rotate(0 849 1586)">238</text>
+<text x="1064" y="1586" fill="#006d67" font-size="22" text-anchor="middle" font-weight="700" transform="rotate(0 1064 1586)">330</text>
+<text x="80" y="1454" fill="#183343" font-size="21" text-anchor="start" font-weight="700" transform="rotate(0 80 1454)">Distance from A</text>
+<text x="419" y="1454" fill="#006d67" font-size="22" text-anchor="middle" font-weight="700" transform="rotate(0 419 1454)">A   0</text>
+<text x="634" y="1454" fill="#235dac" font-size="22" text-anchor="middle" font-weight="700" transform="rotate(0 634 1454)">B   1,220</text>
+<text x="849" y="1454" fill="#235dac" font-size="22" text-anchor="middle" font-weight="700" transform="rotate(0 849 1454)">C   4,270</text>
+<text x="1064" y="1454" fill="#006d67" font-size="22" text-anchor="middle" font-weight="700" transform="rotate(0 1064 1454)">D   6,250</text>
+<text x="80" y="1498" fill="#183343" font-size="21" text-anchor="start" font-weight="700" transform="rotate(0 80 1498)">Concrete level</text>
+<text x="419" y="1498" fill="#006d67" font-size="22" text-anchor="middle" font-weight="700" transform="rotate(0 419 1498)">0</text>
+<text x="634" y="1498" fill="#235dac" font-size="22" text-anchor="middle" font-weight="700" transform="rotate(0 634 1498)">−57</text>
+<text x="849" y="1498" fill="#235dac" font-size="22" text-anchor="middle" font-weight="700" transform="rotate(0 849 1498)">−198</text>
+<text x="1064" y="1498" fill="#006d67" font-size="22" text-anchor="middle" font-weight="700" transform="rotate(0 1064 1498)">−290</text>
+<text x="80" y="1542" fill="#183343" font-size="21" text-anchor="start" font-weight="700" transform="rotate(0 80 1542)">Sleeper top</text>
+<text x="419" y="1542" fill="#006d67" font-size="22" text-anchor="middle" font-weight="700" transform="rotate(0 419 1542)">+100</text>
+<text x="634" y="1542" fill="#235dac" font-size="22" text-anchor="middle" font-weight="700" transform="rotate(0 634 1542)">+43</text>
+<text x="849" y="1542" fill="#235dac" font-size="22" text-anchor="middle" font-weight="700" transform="rotate(0 849 1542)">−98</text>
+<text x="1064" y="1542" fill="#006d67" font-size="22" text-anchor="middle" font-weight="700" transform="rotate(0 1064 1542)">−190</text>
+<text x="64" y="1646" fill="#183343" font-size="21" text-anchor="start" font-weight="600" transform="rotate(0 64 1646)">Ground setup   •   A reads 40 mm and D reads 330 mm. The left concrete is zero.</text>
+<text x="64" y="1683" fill="#496273" font-size="20" text-anchor="start" font-weight="400" transform="rotate(0 64 1683)">B and C assume a straight fall. Check both on site before setting sleeper heights.</text>
+<text x="64" y="1717" fill="#a75a27" font-size="19" text-anchor="start" font-weight="400" transform="rotate(0 64 1717)">Earlier setup   •   Stair start ≈415 mm, bottom-right stake ≈420 mm. These are tape readings.</text>
+<text x="64" y="1751" fill="#a75a27" font-size="19" text-anchor="start" font-weight="400" transform="rotate(0 64 1751)">Soil near bottom left ≈380 mm on the earlier setup. Its exact position is unknown.</text>
+<path d="M976,295 L1117,263" stroke="#a75a27" stroke-width="2" stroke-dasharray="none"/>
+<path d="M142,293 L122,263" stroke="#a75a27" stroke-width="2" stroke-dasharray="none"/>
+</svg>

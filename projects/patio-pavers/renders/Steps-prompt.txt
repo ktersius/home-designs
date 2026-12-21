@@ -1,0 +1,17 @@
+MODEL 19    /    VIEW FROM THE STEPS
+Reference order
+1. Steps-normal.png
+2. Site photo 1, inside corner
+3. Site photo 3, long wall
+4. Site photo 2, stairs
+5. Stain sample
+
+PRIMARY PROMPT
+
+Create a single photorealistic architectural photograph by texturing and extending the FIRST image, a precise Model 19 render viewed diagonally from above the right-hand stair side toward the far inside house corner. Match its camera projection, angular orientation, perspective, shapes and exact coloured paving grid. Treat the first image as the underlying geometry. Do not turn the camera to face the house head on. The inside corner is at upper centre, the long windowed wall runs from there diagonally toward the lower RIGHT, the existing concrete footpath runs on the LEFT, and the lower L-shaped step is in the near foreground. Fill the surrounding blank canvas with realistic continuation of this site. The grey cutaway strips become full height house walls, the path continues to ground, no floating diorama, no exposed sectional faces. 
+Photo 2 shows the inside corner and windows from the stair direction, photo 3 the long grey weatherboard wall, windows, dark foundation with vents, and downpipe. Photo 4 shows the staircase details from the opposite direction. Use photos for architecture, natural light and surroundings only. The existing grey timber stair edge is near the camera, only a small part of the grey stair screen and bottom tread if visible at the extreme lower right, at original path level. Avoid blocking the layout. No stairs at the far corner. Remove construction debris.
+Preserve all 9 by 5 pavers and entrance cuts exactly where they are in reference 1. Each 600 mm square paver has 10 mm dark joints and ONE dominant stain, textured riven slate concrete in the individual shades shown in photo 5. Soft subtle mottling. The four-colour sample is a palette only. Straight grout and timber edges with no bowing. The green areas only become planted beds with mulch, small grasses, low shrubs. The long front bed tapers along the left path, and a short bed is by the downpipe on the right. Keep both entrances including the near lower L of FOUR cut pieces, two across the footpath entry and two continuing single file alongside upper patio. Use the same 600 mm widths as the main grid. No extra courses. Continuous honey brown raised timber 100 mm above path around both entrances including the outer return toward the stair. Upper patio sits one timber step above lower landing. Keep the original concrete footpath continuous at grade. Natural NZ daylight, realistic shadows, architectural lens, no people, text, diagram elements, furniture or ornaments.
+
+FOLLOW-UP EDIT ON THE FIRST GENERATED IMAGE
+
+Edit only the narrow strip OUTSIDE the long left diagonal timber on the LEFT side of this photo. Extend the existing grey concrete footpath right up against the full length of the outside face of that wooden sleeper. Replace every bit of brown mulch, grass and bushes between the existing concrete and the timber with continuous matching concrete from the nearest front corner all the way to the far end beside the house. Both entries open directly onto the concrete. Zero soil gap on the left outside the wood. Preserve the timber and ALL planting inside the timber raised bed and on the right beside downpipe. Do not move, recolour, or redesign anything else. Identical photo with same camera and paver pattern, 4-piece landing and steps.
