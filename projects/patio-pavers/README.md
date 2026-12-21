@@ -1,5 +1,9 @@
 # Patio pavers
 
+![Patio with mixed acid-stained pavers, timber edging and two planted beds](renders/Model19-site-photorealistic.png)
+
+**Preferred design preview.** This AI-enhanced view combines the [Model 19 Blender render](renders/Model19-site.png) with the [paver stain sample](references/paver-stain-sample.webp). Use Model 20 for the stair and sleeper details, particularly the corner beside the landing.
+
 ## Model 20 · Stair garden
 
 Download [Patio-v20.html](models/Patio-v20.html) and open it locally in a browser to explore levels, sleeper heights and the cut plan. Open [Patio-Model20.blend](models/Patio-Model20.blend) in Blender to edit the scene.
@@ -22,7 +26,7 @@ The [courtyard](renders/Model19-courtyard.png) and [site view](renders/Model19-s
 
 ![Model 19 courtyard from above](renders/Model19-courtyard.png)
 
-The remaining diagrams and colour studies in [renders](renders/) are earlier planning references. The text prompts document image experiments. The generated images were removed because they differed from the model.
+The remaining diagrams and colour studies in [renders](renders/) are earlier planning references. The text prompts document image experiments.
 
 ## Earlier work
 
