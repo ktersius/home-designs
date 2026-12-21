@@ -1,0 +1,52 @@
+name: Deploy home designs
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: home-designs-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build selected public resources
+        env:
+          VERSION: '21'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends imagemagick
+          src=projects/patio-pavers
+          mkdir -p _site/patio
+          sed "s/@VERSION@/$VERSION/g" site/index.html > _site/index.html
+          test -s "$src/models/Patio-Model$VERSION.blend"
+          cp "$src/models/Patio-v$VERSION.html" _site/patio/index.html
+          for view in courtyard stairs downpipe; do
+            cp "$src/renders/Model$VERSION-$view.png" "_site/patio/$view.png"
+            convert "_site/patio/$view.png" -resize '1280x>' "_site/patio/$view.webp"
+          done
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
