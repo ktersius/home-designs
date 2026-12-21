@@ -10,11 +10,19 @@ Download [Patio-v20.html](models/Patio-v20.html) and open it locally in a browse
 - For the proposed laser setup, zero is the top of the sleeper at A. With the beam 40 mm above it, the tape reads 40 mm at A. Check the model datum before transferring heights to site.
 - Check stair clearance, the garden soil level by the first tread and the downpipe outlet on site. Drainage remains open.
 
-## Visual references
+## Blender renders
 
-[Concept images and prompts](renders/) show paving colours, garden options and views from the steps. Some prompts reference original site photos outside this collection. Use the images for appearance only.
+[Stair detail](renders/Model20-stairs.png) and [cutaway](renders/Model20-cutaway.png) show the Model 20 stair garden and proposed downpipe route.
 
-![Patio garden concept](renders/Patio-two-beds.png)
+![Model 20 stair garden and pipe outlet](renders/Model20-stairs.png)
+
+### Model 19 overview
+
+The [courtyard](renders/Model19-courtyard.png) and [site view](renders/Model19-site.png) show the earlier layout. Use Model 20 for the revised stair detail.
+
+![Model 19 courtyard from above](renders/Model19-courtyard.png)
+
+The remaining diagrams and colour studies in [renders](renders/) are earlier planning references. The text prompts document image experiments. The generated images were removed because they differed from the model.
 
 ## Earlier work
 
