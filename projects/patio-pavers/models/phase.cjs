@@ -76,3 +76,13 @@ for(const cfg of [opt,{...opt,bed:115,cross:145,pathFall:270}]){
   if(cfg===opt) console.log(l.depth.toFixed(1),r.depth.toFixed(1))
  })
 }
+// Closed-form trapezoid areas, independent of the grid sampler.
+const edgeY=x=>4155-x/10-75*Math.sqrt(1.01)
+const leftArea=1230*(edgeY(615)-3060)/1e6
+const landingArea=(600*905+1210*(edgeY(5570)-3135))/1e6
+assert(Math.abs(areas.Left-leftArea)<1e-9)
+assert(Math.abs(areas.Landing-landingArea)<1e-9)
+assert.equal((areas.Total*.060).toFixed(3),'1.141')
+for(const [x,y,reading] of [[0,0,4.8],[5500,0,114.8],[0,3060,66],[5500,3060,176]]){
+ assert(Math.abs(140-aggZ(opt,x,y,'Main')-60-reading)<1e-6)
+}
