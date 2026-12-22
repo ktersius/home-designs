@@ -3,17 +3,20 @@ const html=fs.readFileSync('Patio-v22.html','utf8')
 const el={}
 function element(){
  const context=new Proxy({measureText:()=>({width:80})},{get:(o,k)=>o[k]||(()=>{})})
- return {style:{},classList:{toggle(){},add(){},remove(){}},children:[],clientWidth:950,clientHeight:660,append(){},appendChild(){},getContext:()=>context,add(){},addEventListener(){},removeEventListener(){},setAttribute(){},getRootNode(){return this},value:'',getScreenCTM(){return {inverse(){return {}}}}}
+ return {set id(k){el[k]=this},dataset:{},style:{},classList:{toggle(){},add(){},remove(){}},children:[],clientWidth:950,clientHeight:660,append(){},appendChild(){},getContext:()=>context,add(){},addEventListener(){},removeEventListener(){},setAttribute(){},getRootNode(){return this},value:'',getScreenCTM(){return {inverse(){return {}}}}}
 }
 for(const m of html.split('<script>')[0].matchAll(/<[^>]*?\bid="?([\w-]+)[^>]*>/g))el[m[1]]=Object.assign(element(),{value:m[0].match(/value="([^"]*)"/)?.[1]||''})
-el.kind.value='sizes'
+el.kind.value='none'
+el.mount.value='sleeper';el.showGrid.checked=el.showValues.checked=true
 global.document={getElementById:id=>el[id],createElement:element,querySelector:element,addEventListener(){},removeEventListener(){},documentElement:element()}
 global.window=global;global.self=global;global.devicePixelRatio=1;global.ResizeObserver=class{observe(){}}
+const events={},storage={};global.addEventListener=(k,f)=>events[k]=f;global.localStorage={setItem:(k,v)=>storage[k]=v,getItem:k=>storage[k]||null}
 global.DOMPoint=class{constructor(x,y){this.x=x;this.y=y}matrixTransform(){return this}}
 const renderer={domElement:element(),setPixelRatio(){},setClearColor(){},setSize(){},render(){}}
 renderer.domElement.ownerDocument=document
 const src=html.split('<script>')[1].split('</script>')[0].replace('Dr=new fh({antialias:!0})','Dr=renderer')
 new Function('renderer',src)(renderer)
+assert.equal(+el.beam.value,140);assert.equal(el.paneView.hidden,false);assert.equal(el.paneMeasure.hidden,true);el.tabMeasure.onclick()
 el.measure.checked=true;el.measure.onchange()
 for(let mode of ['setout','timber','aggregate','spot','levels','risers','cuts','sizes']){
  el.kind.value=mode;el.kind.onchange()
@@ -26,3 +29,40 @@ for(let mode of ['setout','timber','aggregate','spot','levels','risers','cuts','
 assert.match(el.marks.innerHTML,/AC/)
 assert.match(el.volumes.innerHTML,/1.141/)
 console.log('All measurement handlers passed with simulated DOM and renderer')
+for(const preset of ['site','timber','base','layout','full']){
+ el.layerPreset.value=preset;el.layerPreset.onchange()
+ assert.equal(el.mortar.checked,preset==='full')
+ assert.equal(el.layers.checked,['base','full'].includes(preset))
+}
+el.kind.value="setout";el.kind.onchange()
+assert.match(el.marks.innerHTML,/↓ 40 mm/);assert.match(el.marks.innerHTML,/↓ 330 mm/)
+el.bed.value=115;el.bed.onchange();assert.equal(+el.beam.value,155)
+assert.match(el.marks.innerHTML,/↓ 40 mm/)
+el.mount.value='ground';el.mount.onchange();assert.equal(+el.beam.value,40);assert.match(el.marks.innerHTML,/↑ 75 above/)
+assert.equal(+el.datum.value,130);assert.equal(+el.pathFall.value,290)
+el.mount.value='sleeper';el.mount.onchange();el.bed.value=100;el.bed.onchange()
+assert(el.datum.disabled&&el.pathFall.disabled)
+el.editSurvey.checked=true;el.editSurvey.onchange();assert(!el.datum.disabled)
+assert.equal(+el.cross.value,2);el.cross.onchange()
+assert.match(el.slope.textContent,/2.00%/)
+assert.equal(el.buildDepth.textContent,"Total depth 120 mm")
+el.collapse.onclick();assert(el.sidebar.hidden);el.collapse.onclick();assert(!el.sidebar.hidden)
+el.tabConfigure.onclick();el.cross.value=3;el.cross.onchange()
+el.resetCam.onclick();assert.equal(+el.cross.value,3)
+el.pathFall.value=280;el.pathFall.onchange();el.reset.onclick()
+assert.equal(+el.cross.value,2);assert.equal(+el.pathFall.value,280)
+el.layerPreset.value='site';el.layerPreset.onchange();events.pagehide()
+const saved=JSON.parse(Object.values(storage)[0]);assert.equal(saved.tab,'Configure');assert.equal(saved.layers.paving,false)
+assert(!('pathFall' in saved))
+new Function('renderer',src)(renderer)
+assert.equal(el.paneConfigure.hidden,false);assert.equal(el.paving.checked,false)
+console.log('Workspace save and restore passed')
+el.tabMeasure.onclick();el.kind.value="setout";el.kind.onchange()
+assert(!el.beamPanel.hidden && el.pathPanel.hidden)
+el.elev.checked=true;el.elev.onchange();assert(!el.elevHead.hidden)
+el.markZ.value='150';el.markDelta.value='20';el.calibrate.onclick()
+assert.equal(+el.beam.value,170);assert.equal(el.mount.value,'manual')
+el.bed.value=125;el.bed.onchange();assert.equal(+el.beam.value,170)
+el.mount.value='sleeper';el.mount.onchange();assert.equal(+el.beam.value,165)
+el.tabView.onclick();assert(!el.measure.checked)
+console.log('Phase 3 laser modes and tab visibility passed')
