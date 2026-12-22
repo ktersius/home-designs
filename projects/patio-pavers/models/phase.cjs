@@ -49,3 +49,16 @@ for(const off of [-50,0,50]){
  assert(Math.abs(fill-Math.max(0,-off)*.01683)<1e-9)
 }
 console.log(areas,areas.Total*.06)
+// Check the entrance against independently generated mesh vertices.
+for(const [paving,mortar,layers,depth] of [[true,true,true,0],[false,true,true,37],[false,false,true,60],[false,false,false,120]]){
+ const cfg={...opt,paving,mortar,layers,base:60}
+ for(const x of [0,610,1230]){
+ assert(Math.abs(surfaceZ(cfg,x,3060,'Left')-surfaceZ(cfg,x,3060,'Main'))<1e-6)
+ const y=4155-x/10-75*Math.sqrt(1.01)
+ assert(Math.abs(surfaceZ(cfg,x,y,'Left')-(100-290*x/6250-depth))<1e-6)
+ }
+ const entry=geom({...cfg,paving:true,mortar:false,layers:false,wall:false,leftWall:false,wood:false,fill:false,concrete:false}).slice(45,49)
+ assert.equal(entry.length,4)
+ for(const tile of entry)for(const face of tile.polygons.slice(0,2))for(const [u,v,z] of face.vertices)
+ assert(Math.abs(surfaceZ(cfg,u+3125,2100-v,'Left')-(z-depth))<1e-6)
+}

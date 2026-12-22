@@ -4303,7 +4303,10 @@ void main() {
  const top=b.patio-b.cross*x/6250+(3060-y)*b.grade/100
  const path=b.bed-b.pathFall*x/6250
  if(zone==='Landing')return b.bed-b.pathFall*(b.flat?4965:x)/6250-60
- if(zone==='Left')return top+(path-top)*(y-3060)/(4155-x/10-75*Math.sqrt(1.01)-3060)
+ if(zone==='Left'){
+  const join=b.patio-b.cross*x/6250
+  return join+(path-join)*(y-3060)/(4155-x/10-75*Math.sqrt(1.01)-3060)-60
+ }
  return top-60
 }
 function aggZones(){
