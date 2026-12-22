@@ -1,44 +1,31 @@
-# Patio pavers
+# Patio pavers · V22
 
-![Patio with mixed acid-stained pavers, timber edging and two planted beds](renders/Model19-site-photorealistic.png)
+![Courtyard with 45 main pavers and two entries](renders/Model22-courtyard.png)
 
-**Preferred design preview.** This AI-enhanced view combines the [Model 19 Blender render](renders/Model19-site.png) with the [paver stain sample](references/paver-stain-sample.webp). Use Model 21 for the stair and sleeper details, particularly the corner beside the landing.
+Download [the interactive model](models/Patio-v22.html) and open the saved file in a WebGL browser. The [published site](https://ktersius.github.io/home-designs/patio/) follows main. The [Blender scene](models/Patio-Model22.blend) contains the default layout.
 
-## Model 21 · Balanced 2% falls
+## Using the model
 
-Download [Patio-v21.html](models/Patio-v21.html) and open it locally to inspect levels and cuts. Open [Patio-Model21.blend](models/Patio-Model21.blend) to edit the scene.
+- **View** controls the camera, construction layers and presets. Use Top to orient the house wall across the top of the screen.
+- **Measure** opens sleeper heights, surface levels, spot readings and cut dimensions. Untick pavers, mortar and GAP20 in succession to measure each underlying surface. The inside house corner is (0, 0). X increases to the right and Y towards the path.
+- **Configure** controls falls, depths and soil clearances. Original measurements are under Advanced. Changing the working beam preserves surveyed ground elevations.
+- **Construction reports** opens five printable reports. Choose one or all, then Print / PDF. Reopen the panel after editing settings. Enter both front readings for cut and fill. Blank inputs mean unknown ground levels.
 
-The main patio falls 125 mm over the 6,250 mm wall span, or 109.8 mm across the 5,490 mm paving width. It falls 61 mm away from the house over 3,050 mm. Compared with the original V20 HTML defaults, the left edge is 22 mm lower and the right paving edge is 21.92 mm higher.
+## Setting out
 
-## Before setting out
+Concrete A is the vertical zero. With a 40 mm device on the 100 mm sleeper, the working beam is +140 mm. The default tape readings down to the tops of sleepers at A and D are 40 and 330 mm. The historical path survey used +40 mm. The photographic survey has an inferred +130 mm beam. Verify actual levels before cutting.
 
-- The front-left paving plane is 74 mm above concrete A. The sleeper at A stays at +100 mm. The HTML beam input is relative to concrete A. For a beam 40 mm above the sleeper, enter 140 mm in the sleeper set-out panel.
-- Check the left entry transition on site. At the left wall the edge is 26 mm above the main paving plane, so the entry rises towards the path. Check drainage at the junction.
-- Check stair clearance, the garden soil level by the first tread and the downpipe outlet on site. Drainage remains open.
+The 5,500 × 3,060 mm main field drops 110 mm right and 61.2 mm out. Allow 37 mm paving, 23 mm nominal mortar and 60 mm compacted GAP20. Joints and perimeter gaps are 10 mm. Default quantities are 47 whole and six cut pavers, ten 2,400 mm sleepers and 1.141 m³ compacted base including entries. See [validation and stock checks](notes/v22-release.md).
 
-## Blender renders
+## Site checks
 
-![Existing wall-mounted downpipe above the lowered stair garden](renders/Model21-downpipe.png)
+The left entry rises 26 mm towards the path at the wall. Check the low point and drainage. Confirm stair clearances, timber restraint, foundation support and the downpipe outlet before building. The proposed return pipe conflicts with the full-width sleeper. The [survey](references/dimensions.yaml) records the original observations.
 
-Frame 1 opens on the courtyard. Frame 3 shows the landing and frame 4 shows the downpipe.
+[Stair landing](renders/Model22-stairs.png) · [Lowered garden and downpipe](renders/Model22-downpipe.png)
 
-[Courtyard overview](renders/Model21-courtyard.png) · [Stair detail](renders/Model21-stairs.png)
+## Earlier designs
 
-![Lowered garden beside the stair landing](renders/Model21-stairs.png)
-
-The 685 × 2,155 mm bed falls 150 mm from the house to the stairs. Relative to path concrete A, the model uses −175 mm at the house and −325 mm at the stairs. The latter is a design target 40 mm below the estimated stair concrete level of −285 mm. Verify the [site readings](references/dimensions.yaml) and first tread before building.
-
-The revised model stacks H, S, T and the last 610 mm of F. The [proposed low return pipe](renders/Model20-cutaway.png) conflicts with the full-width end sleeper and is hidden in the revised model. The outlet is unresolved.
-
-### Model 19 overview
-
-The [courtyard](renders/Model19-courtyard.png) and [site view](renders/Model19-site.png) show the earlier layout. Use Model 21 for the revised stair detail.
-
-![Model 19 courtyard from above](renders/Model19-courtyard.png)
-
-The remaining diagrams and colour studies in [renders](renders/) are earlier planning references. The text prompts document image experiments.
-
-## Earlier work
+V21 is preserved as [HTML](models/Patio-v21.html) and [Blender](models/Patio-Model21.blend). The [earlier colour preview](renders/Model19-site-photorealistic.png) illustrates finishes only.
 
 V20 remains available as [interactive HTML](models/Patio-v20.html), [original Blender](models/Patio-Model20.blend) and [2% Blender before balancing](models/Patio-Model20-2pct.blend).
 
