@@ -105,14 +105,18 @@ assert.equal(layout.match(/class="stockCard"/g).length,11)
 assert.equal(layout.match(/class="blank"/g).length,16)
 assert.equal(layout.match(/class="kerf"/g).length,16)
 assert.match(layout,/Spare · leave intact/)
-for(const card of layout.split('class="stockCard"').slice(1)){
- const blanks=[...card.matchAll(/class="blank"[^>]*>(\w+) · (\d+)/g)]
- const marks=[...card.matchAll(/□ (\w+) at <b>(\d+)/g)]
- assert.equal(marks.length,blanks.length)
+assert.equal(layout.match(/class="cutSheet"/g).length,2)
+const marks=[...layout.matchAll(/data-mark="(\d+)"/g)].map(m=>+m[1])
+assert.deepEqual(marks.slice(-3),[700,1404,2043])
+assert(layout.includes('Offcut   353 mm'))
+assert(layout.includes('Spare · leave intact'))
+el.reportType.value="1";el.reportType.onchange();assert.match(el.reportBody.innerHTML,/53 blanks/)
+el.reportType.value='0';el.reportType.onchange()
+assert.equal(el.reportBody.innerHTML,layout)
+const lengthsFrom=card=>[...card.matchAll(/<text [^>]*y="104"[^>]*>([0-9]+)</g)].map(m=>+m[1])
+layout.split('class="stockCard"').slice(1,11).forEach((card,i)=>{
  let start=0
- blanks.forEach(([,id,len],i)=>{
-  assert.equal(marks[i][1],id);assert.equal(+marks[i][2],start+Number(len))
-  start+=Number(len)+4
- })
- if(blanks.length)assert.equal(+card.match(/Offcut (\d+)/)[1]+start,2400)
-}
+ const expected=lengthsFrom(card).map(len=>{start+=len+4;return start-4})
+ assert.deepEqual([...card.matchAll(/data-mark="(\d+)"/g)].map(m=>+m[1]),expected)
+ assert.equal(+card.match(/Offcut\s+(\d+)/)[1]+start,2400)
+})

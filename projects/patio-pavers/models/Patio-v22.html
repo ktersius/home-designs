@@ -33,18 +33,10 @@ body:has(#sidebar[hidden]) main{width:100%;height:100dvh}
 @media print{#collapse{display:none}}
 #stack{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}#stack label{gap:4px}#aggSpot{padding:9px;background:var(--hint);border-radius:6px}#aggTitle{display:block;margin-top:10px}#reports{width:100%}#reportDialog{padding:0 4%;width:min(94vw,860px);max-height:92dvh;border:none;border-radius:12px;color:#143833;background:white}#reportDialog::backdrop{background:#102d3299}#reportTools{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0;position:sticky;top:0;background:white}#reportType{flex:1;font:inherit;padding:7px}#reportBody section{padding:22px 0;border-top:1px solid #abc4ba;overflow:auto}#reportBody small{background:#e3f2ed}#reportBody svg{max-width:560px;width:100%}#reportBody td,#reportBody th{padding:7px 3px;white-space:nowrap}#reportBody table{font-size:14px}
 @media print{body:has(#reportDialog[open]){display:block;height:auto;overflow:visible}body:has(#reportDialog[open]) main,body:has(#reportDialog[open]) aside,#reportTools{display:none!important}#reportDialog[open]{position:static;display:block;max-height:none;height:auto;max-width:none;width:100%;padding:0;margin:0;overflow:visible;font-size:10pt}#reportDialog::backdrop{background:none}#reportBody section{overflow:visible}#reportBody section+section{break-before:page}#reportBody table{font-size:9pt}#reportBody h3{break-after:avoid}#reportBody tr{break-inside:avoid}}
-#reportBody .stockCard{break-inside:avoid;page-break-inside:avoid;margin:0 0 17px;font-variant-numeric:tabular-nums}
-.stockHeader,.stockMarks,.stockBar{display:flex;align-items:center;justify-content:space-between}
-.stockHeader{font-size:14px}.stockBar{margin:5px 0;border:1px solid #31504a;align-items:stretch;print-color-adjust:exact}
-.stockBar span{flex:none;text-align:center;font-size:14px;font-weight:650;white-space:nowrap;line-height:30px}
-.stockBar .blank{background:#cce6dd;color:#103e35}.stockBar .blank:nth-child(3){background:#f4dab1;color:#583b14}
-.stockBar .kerf{width:calc(100% / 600);background:#932c12;border-left:1px solid #74240f;box-sizing:border-box}
-.stockBar .remnant{background:repeating-linear-gradient(135deg,#fff 0 4px,#d2dcd9 4px 6px);color:#163d36}
-.stockMarks{font-size:13px;gap:5px 12px;justify-content:center;flex-wrap:wrap}
-.stockMarks span:first-child{margin-right:auto}.stockMarks span:last-child{margin-left:auto}
-@media(max-width:600px){.stockBar span{font-size:clamp(10px,2.8vw,13px)}.stockMarks{font-size:12px;gap:4px 6px}.stockHeader{font-size:13px}}
-@media print{#reportBody .stockCard{margin:0 0 9pt}.stockBar span{line-height:18pt;font-size:10pt}.stockMarks,.stockHeader{font-size:9pt}.stockBar .kerf{border-color:black}}
-</style>
+#reportBody .cutSheet{display:block;width:100%;max-width:none;height:auto;min-width:580px;background:white;box-shadow:0 1px 8px #14383320;margin:8px auto 20px}
+#reportBody section:has(.cutSheet){padding:0;border:0}
+#reportBody section:has(.cutSheet)>small,#reportBody section:has(.cutSheet)>h2{display:none}
+@media print{#reportBody .cutSheet{width:100%;height:auto;min-width:0;max-height:93vh;box-shadow:none;break-inside:avoid;margin:0}#reportBody .cutSheet+.cutSheet{break-before:page}#reportBody section:has(.cutSheet){margin:0}}</style>
 <main id=view><button id="collapse" aria-expanded="true" aria-controls="sidebar">Hide menu</button><div id=stage><canvas id="overlay" hidden></canvas></div><div id="legend" hidden>Plan dimensions · mm</div><footer>Drag to rotate · Pinch or scroll to zoom · Two fingers to pan</footer></main><aside id="sidebar"><header><h1>Patio pavers <small>V22</small></h1>
 <div id="tabs"><button id="tabView">View</button><button id="tabMeasure">Measure</button><button id="tabConfigure">Configure</button></div><button id="reports">Construction reports ↗</button></header>
 <div id="paneView"><div id="top"><div id="modes"></div><details id="lens" hidden><summary>Field of view</summary><select id="fov" aria-label="Perspective field of view"><option value="24">Narrow 24°</option><option selected value="38">Normal 38°</option><option value="55">Wide 55°</option></select></details></div><nav id=buttons></nav><label>Preset<select id="layerPreset"><option value="full">Finished patio</option><option value="timber">Sleepers only</option><option value="base">Aggregate preparation</option><option value="layout">Paving layout</option><option value="site">Existing site</option><option value="custom" disabled>Custom</option></select></label><div id="layersPanel"></div><button id="resetCam">Reset camera</button><p class="caution">Concept only. Entry rises vary. Review the approach and crossfall before construction. Check drainage, house clearances and edge support separately.</p>
@@ -4576,31 +4568,42 @@ function switchTab(tab){
 for(const t of ['View','Measure','Configure'])Se('tab'+t).onclick=()=>switchTab(t)
 switchTab('View')
 function sleeperLayout(boards){
- const plan=cutPlan(boards)
- const spare=11-plan.length
- const total=plan.reduce((n,b)=>n+b.cuts.length,0)
- if(plan.some(b=>b.left<0))return '<p>At least one piece exceeds the available 2,400 mm length. Review the design before cutting.</p>'
- const summary=spare<0?'<strong>Short by '+(-spare)+' sleepers.</strong>':spare+' spare'
- let out='<p><b>'+total+' pieces from '+plan.length+' of 11 sleepers</b> · '+summary+' · 2,400 × 200 × 75 mm</p>'+
- '<p>Mark each full board from the same left end before cutting. Put the blade on the right of each mark. The marks already include 4 mm for each previous saw cut.</p>'+
- '<p><b>Rough blanks only.</b> Lengths include 20 mm for trimming and are rounded up to 5 mm. Check the actual stock, kerf, final lengths and end angles on site. All dimensions in mm.</p>'
- for(let i=0;i<Math.max(11,plan.length);i++){
-  const {cuts,left}=plan[i]||{cuts:[],left:2400}
-  let pos=0,bar='',marks=[]
-  for(const {id,mm} of cuts){
-   const end=pos+mm
-   bar+='<span class="blank" style="width:'+mm/24+'%">'+id+' · '+mm+'</span><span class="kerf"></span>'
-   marks.push('<span>□ '+id+' at <b>'+end+'</b></span>')
-   pos=end+4
-  }
-  const tail=cuts.length?'Offcut '+left+' mm':'Spare · leave intact'
-  out+='<div class="stockCard"><div class="stockHeader"><b>Sleeper '+(i+1)+'</b><span>'+tail+'</span></div>'+
-   '<div class="stockBar">'+bar+'<span class="remnant" style="width:'+left/24+'%">'+(cuts.length?'':'2,400 mm')+'</span></div>'+
-   '<div class="stockMarks"><span>0</span>'+(cuts.length?'<span>Marks →</span>'+marks.join(''):'')+'<span>2,400</span></div></div>'
+ const plan=cutPlan(boards),n=Math.max(11,plan.length),pages=Math.ceil(n/6)
+ if(plan.some(b=>b.left<0))return '<p>Oversize blank. Review stock lengths before cutting.</p>'
+ const ink='#153e3c',red='#ac391b',gray='#4d6361'
+ const t=(x,y,v,size=15,color=ink,weight=500,anchor='start')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="'+weight+'" fill="'+color+'" text-anchor="'+anchor+'">'+v+'</text>'
+ const line=(x,y,u,v,c=ink,w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'
+ const X=mm=>40+mm*.3
+ let out=''
+ for(let page=0;page<pages;page++){
+ const pat='waste'+page
+ out+='<svg class="cutSheet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1100" width="210mm" height="288.75mm" font-family="DejaVu Sans, sans-serif" role="img" aria-label="Sleeper cutting plan, sheet '+(page+1)+'"><defs><pattern id="'+pat+'" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#849491" stroke-width="1.5"/></pattern></defs><rect width="800" height="1100" fill="white"/>'
+ out+=t(40,36,'PATIO   /   V22     •     TIMBER',14,gray,700)+t(760,36,'SHEET  '+(page+1)+' / '+pages,14,gray,700,'end')
+ out+=t(40,80,'Sleeper cutting plan',34,ink,700)+t(760,78,'2,400 × 200 × 75 mm',18,ink,600,'end')
+ out+=t(40,110,plan.length+' boards required   /   '+(plan.length>11?(plan.length-11)+' short':(11-plan.length)+' spare')+'     •     All dimensions in mm. Mark from the same left end.',15)
+ out+=line(40,135,58,135,red,3)+t(67,140,'Saw mark from zero',14,red,700)+t(289,140,'↔  Blank length',14,ink,700)+'<rect x="531" y="125" width="30" height="16" fill="url(#'+pat+')" stroke="#788580"/>'+t(572,140,'Offcut',14,gray,700)
+ for(let i=page*6;i<Math.min(n,page*6+6);i++){
+ const {cuts,left}=plan[i]||{cuts:[],left:2400}
+ const y=164+(i%6)*136
+ out+='<g class="stockCard" transform="translate(0 '+y+')">'+line(40,0,760,0,'#c4d0cd')+t(40,24,'SLEEPER  '+String(i+1).padStart(2,'0'),15,ink,700)+t(400,124,cuts.length?'Offcut   '+left+' mm':'Spare · leave intact',14,gray,600,'middle')
+ let pos=0
+ for(const [j,{id,mm}] of cuts.entries()){
+ const end=pos+mm,x=X(pos),r=X(end),mid=(x+r)/2
+ out+='<rect class="blank" x="'+x+'" y="42" width="'+(r-x)+'" height="42" fill="'+['#b8ded3','#f5d5a2','#cbd9ee'][j%3]+'"/>'
+ out+=t(mid,69,id,22,ink,700,'middle')
+ out+=line(x,88,x,106)+line(r,88,r,106)+line(x,98,mid-28,98)+line(mid+28,98,r,98)
+ out+='<path fill="'+ink+'" d="M'+x+' 98l8 -4v8z M'+r+' 98l-8 -4v8z"/>'+t(mid,104,mm,16,ink,700,'middle')
+ out+='<g class="kerf" data-mark="'+end+'">'+line(r,33,r,85,red,2.4)+'<path d="M'+r+' 44l-6 -10h12z" fill="'+red+'"/>'+t(r,27,end,17,red,700,'middle')+'</g>'
+ pos=end+4
+ }
+ if(cuts.length)out+='<rect x="'+X(pos)+'" y="42" width="'+left*.3+'" height="42" fill="url(#'+pat+')"/>'
+ else out+=t(400,69,'UNCUT   ·   2,400',18,gray,700,'middle')
+ out+='<rect x="40" y="42" width="720" height="42" stroke="'+ink+'" stroke-width="1.5" fill="none"/>'+t(40,124,'0',13,gray,600)+t(760,124,'2,400',13,gray,600,'end')+'</g>'
+ }
+ out+=line(40,985,760,985,ink,2)+t(40,1011,'Mark first, then cut to the right of each red line.',17,ink,700)+t(40,1036,'Marks include 4 mm per previous saw cut. Check blade width and usable board length.',14)+t(40,1059,'Blanks include 20 mm trim allowance, rounded up to 5 mm. Fit final angles on site.',14)+t(40,1081,'Use the written dimensions. Do not measure from the printout.',13,gray)+'</svg>'
  }
  return out
 }
-
 function makeReport(type){
  const table=(titles,rows)=>'<table><thead><tr>'+titles.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table>'
  const row=values=>'<tr>'+values.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
