@@ -24,17 +24,11 @@ jobs:
           VERSION: '23'
         run: |
           set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends imagemagick
           src=projects/patio-pavers
           mkdir -p _site/patio
           sed "s/@VERSION@/$VERSION/g" site/index.html > _site/index.html
-          test -s "$src/models/Patio-Model$VERSION.blend"
+          test -s "$src/models/Patio-v$VERSION.html"
           cp "$src/models/Patio-v$VERSION.html" _site/patio/index.html
-          for view in courtyard stairs downpipe; do
-            cp "$src/renders/Model$VERSION-$view.png" "_site/patio/$view.png"
-            convert "_site/patio/$view.png" -resize '1280x>' "_site/patio/$view.webp"
-          done
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
