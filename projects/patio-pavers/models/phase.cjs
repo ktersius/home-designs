@@ -86,3 +86,25 @@ assert.equal((areas.Total*.060).toFixed(3),'1.141')
 for(const [x,y,reading] of [[0,0,4.8],[5500,0,114.8],[0,3060,66],[5500,3060,176]]){
  assert(Math.abs(140-aggZ(opt,x,y,'Main')-60-reading)<1e-6)
 }
+// Confirm every proposed rough cut covers its longest edge and the full stock fits.
+const stock=plan(boards)
+assert.equal(stock.length,10)
+assert.equal(stock.flatMap(r=>r.cuts).length,16)
+for(const sheet of stock){
+ let used=0
+ for(const {id,mm} of sheet.cuts){
+  const [a,b,c,d]=boards[id]
+  const length=Math.max(...[[a,b],[a,c],[b,d],[c,d]].map(([p,q])=>Math.hypot(...p.map((v,i)=>v-q[i]))))
+  assert(mm>=length+20-1e-6)
+  used+=mm+4
+ }
+ assert(used<=2400)
+}
+const paving=geom({...opt,paving:true,mortar:false,layers:false,wood:false,concrete:false,fill:false})
+assert.equal(paving.length,53)
+const whole=paving.filter(tile=>{
+ const [a,b,c]=tile.polygons[0].vertices
+ return Math.abs(c[0]-a[0]-600)<1e-6&&Math.abs(a[1]-b[1]-600)<1e-6
+})
+assert.equal(whole.length,47)
+assert.equal(paving.length-whole.length,6)

@@ -91,3 +91,4 @@ for(let i=0;i<5;i++){
  assert.equal(el.reportBody.innerHTML.split('<section>').length,2)
 }
 el.closeReport.onclick();assert(!el.reportDialog.open)
+el.reportType.value="1";el.reportType.onchange();assert.match(el.reportBody.innerHTML,/53 blanks/)
