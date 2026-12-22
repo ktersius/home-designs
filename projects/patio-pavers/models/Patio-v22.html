@@ -33,6 +33,17 @@ body:has(#sidebar[hidden]) main{width:100%;height:100dvh}
 @media print{#collapse{display:none}}
 #stack{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}#stack label{gap:4px}#aggSpot{padding:9px;background:var(--hint);border-radius:6px}#aggTitle{display:block;margin-top:10px}#reports{width:100%}#reportDialog{padding:0 4%;width:min(94vw,860px);max-height:92dvh;border:none;border-radius:12px;color:#143833;background:white}#reportDialog::backdrop{background:#102d3299}#reportTools{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0;position:sticky;top:0;background:white}#reportType{flex:1;font:inherit;padding:7px}#reportBody section{padding:22px 0;border-top:1px solid #abc4ba;overflow:auto}#reportBody small{background:#e3f2ed}#reportBody svg{max-width:560px;width:100%}#reportBody td,#reportBody th{padding:7px 3px;white-space:nowrap}#reportBody table{font-size:14px}
 @media print{body:has(#reportDialog[open]){display:block;height:auto;overflow:visible}body:has(#reportDialog[open]) main,body:has(#reportDialog[open]) aside,#reportTools{display:none!important}#reportDialog[open]{position:static;display:block;max-height:none;height:auto;max-width:none;width:100%;padding:0;margin:0;overflow:visible;font-size:10pt}#reportDialog::backdrop{background:none}#reportBody section{overflow:visible}#reportBody section+section{break-before:page}#reportBody table{font-size:9pt}#reportBody h3{break-after:avoid}#reportBody tr{break-inside:avoid}}
+#reportBody .stockCard{break-inside:avoid;page-break-inside:avoid;margin:0 0 17px;font-variant-numeric:tabular-nums}
+.stockHeader,.stockMarks,.stockBar{display:flex;align-items:center;justify-content:space-between}
+.stockHeader{font-size:14px}.stockBar{margin:5px 0;border:1px solid #31504a;align-items:stretch;print-color-adjust:exact}
+.stockBar span{flex:none;text-align:center;font-size:14px;font-weight:650;white-space:nowrap;line-height:30px}
+.stockBar .blank{background:#cce6dd;color:#103e35}.stockBar .blank:nth-child(3){background:#f4dab1;color:#583b14}
+.stockBar .kerf{width:calc(100% / 600);background:#932c12;border-left:1px solid #74240f;box-sizing:border-box}
+.stockBar .remnant{background:repeating-linear-gradient(135deg,#fff 0 4px,#d2dcd9 4px 6px);color:#163d36}
+.stockMarks{font-size:13px;gap:5px 12px;justify-content:center;flex-wrap:wrap}
+.stockMarks span:first-child{margin-right:auto}.stockMarks span:last-child{margin-left:auto}
+@media(max-width:600px){.stockBar span{font-size:clamp(10px,2.8vw,13px)}.stockMarks{font-size:12px;gap:4px 6px}.stockHeader{font-size:13px}}
+@media print{#reportBody .stockCard{margin:0 0 9pt}.stockBar span{line-height:18pt;font-size:10pt}.stockMarks,.stockHeader{font-size:9pt}.stockBar .kerf{border-color:black}}
 </style>
 <main id=view><button id="collapse" aria-expanded="true" aria-controls="sidebar">Hide menu</button><div id=stage><canvas id="overlay" hidden></canvas></div><div id="legend" hidden>Plan dimensions · mm</div><footer>Drag to rotate · Pinch or scroll to zoom · Two fingers to pan</footer></main><aside id="sidebar"><header><h1>Patio pavers <small>V22</small></h1>
 <div id="tabs"><button id="tabView">View</button><button id="tabMeasure">Measure</button><button id="tabConfigure">Configure</button></div><button id="reports">Construction reports ↗</button></header>
@@ -4564,6 +4575,32 @@ function switchTab(tab){
 }
 for(const t of ['View','Measure','Configure'])Se('tab'+t).onclick=()=>switchTab(t)
 switchTab('View')
+function sleeperLayout(boards){
+ const plan=cutPlan(boards)
+ const spare=11-plan.length
+ const total=plan.reduce((n,b)=>n+b.cuts.length,0)
+ if(plan.some(b=>b.left<0))return '<p>At least one piece exceeds the available 2,400 mm length. Review the design before cutting.</p>'
+ const summary=spare<0?'<strong>Short by '+(-spare)+' sleepers.</strong>':spare+' spare'
+ let out='<p><b>'+total+' pieces from '+plan.length+' of 11 sleepers</b> · '+summary+' · 2,400 × 200 × 75 mm</p>'+
+ '<p>Mark each full board from the same left end before cutting. Put the blade on the right of each mark. The marks already include 4 mm for each previous saw cut.</p>'+
+ '<p><b>Rough blanks only.</b> Lengths include 20 mm for trimming and are rounded up to 5 mm. Check the actual stock, kerf, final lengths and end angles on site. All dimensions in mm.</p>'
+ for(let i=0;i<Math.max(11,plan.length);i++){
+  const {cuts,left}=plan[i]||{cuts:[],left:2400}
+  let pos=0,bar='',marks=[]
+  for(const {id,mm} of cuts){
+   const end=pos+mm
+   bar+='<span class="blank" style="width:'+mm/24+'%">'+id+' · '+mm+'</span><span class="kerf"></span>'
+   marks.push('<span>□ '+id+' at <b>'+end+'</b></span>')
+   pos=end+4
+  }
+  const tail=cuts.length?'Offcut '+left+' mm':'Spare · leave intact'
+  out+='<div class="stockCard"><div class="stockHeader"><b>Sleeper '+(i+1)+'</b><span>'+tail+'</span></div>'+
+   '<div class="stockBar">'+bar+'<span class="remnant" style="width:'+left/24+'%">'+(cuts.length?'':'2,400 mm')+'</span></div>'+
+   '<div class="stockMarks"><span>0</span>'+(cuts.length?'<span>Marks →</span>'+marks.join(''):'')+'<span>2,400</span></div></div>'
+ }
+ return out
+}
+
 function makeReport(type){
  const table=(titles,rows)=>'<table><thead><tr>'+titles.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table>'
  const row=values=>'<tr>'+values.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
@@ -4575,7 +4612,7 @@ function makeReport(type){
  if(type!=='all'&&type!==String(index))return ''
  return '<section><small>PATIO V22 &nbsp; / &nbsp; '+(index+1)+' OF 5</small><h2>'+titles[index]+'</h2>'+fn()+'</section>'
  }
- return part(0,()=>'<p>'+Se('usage').textContent+' of 11 · 2,400 × 200 × 75 mm stock.</p>'+table(['Board','Rough blanks','Remaining'],Se('stockRows').innerHTML)+'<p>Each blank includes 20 mm for trimming, rounded up to 5 mm. Allow 4 mm saw loss per blank. Confirm actual lengths and end angles before cutting. Posts and fixings excluded.</p>')+
+ return part(0,()=>sleeperLayout(boards))+
  part(1,()=>'<p>600 × 600 mm blanks · 10 mm joints and perimeter gaps. 47 whole + 6 cut = 53 blanks, allowing one blank per cut piece. A supply of 55 leaves two spare. Keep 45 whole pavers in the main field and two whole pavers at the left entry.</p><h3>Left entry</h3>'+table(['Position','Width','Depth L → R'],Se('leftCuts').innerHTML)+'<h3>Right entry</h3>'+table(['Position','Width','Depth L → R'],Se('cutdata').innerHTML+row(['Stair side × 2',580,442.5]))+'<p>Face the path from the house. Measure depths along both sides from the straight house-side edge. Join the marks and retain the house side. Verify against the fitted sleepers before cutting.</p>')+
  part(2,()=>Se('volumes').innerHTML+'<h3>Main patio earthworks</h3>'+(Se('estimate').innerHTML||Se('estimate').textContent)+table(['Front left','Front right','Centre','Strip depth'],row(Es.map(e=>e.value===''?'—':mm(+e.value))))+'<p>Front and centre readings are measured down from the working beam at '+mm(PR())+' mm above A. Rear heights use the photographic survey. Cut and fill interpolate the four corners of the main patio with optional centre correction. Strip volume is separate. Aggregate covers all paved footprints including joints. Volumes exclude waste, delivery bulking, beds, footings and existing concrete. Entry earthworks are excluded.</p>')+
  part(3,()=>{

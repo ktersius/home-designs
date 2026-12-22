@@ -99,3 +99,20 @@ for(let i=0;i<5;i++){
 }
 el.closeReport.onclick();assert(!el.reportDialog.open)
 el.reportType.value="1";el.reportType.onchange();assert.match(el.reportBody.innerHTML,/53 blanks/)
+el.reportType.value='0';el.reportType.onchange()
+const layout=el.reportBody.innerHTML
+assert.equal(layout.match(/class="stockCard"/g).length,11)
+assert.equal(layout.match(/class="blank"/g).length,16)
+assert.equal(layout.match(/class="kerf"/g).length,16)
+assert.match(layout,/Spare · leave intact/)
+for(const card of layout.split('class="stockCard"').slice(1)){
+ const blanks=[...card.matchAll(/class="blank"[^>]*>(\w+) · (\d+)/g)]
+ const marks=[...card.matchAll(/□ (\w+) at <b>(\d+)/g)]
+ assert.equal(marks.length,blanks.length)
+ let start=0
+ blanks.forEach(([,id,len],i)=>{
+  assert.equal(marks[i][1],id);assert.equal(+marks[i][2],start+Number(len))
+  start+=Number(len)+4
+ })
+ if(blanks.length)assert.equal(+card.match(/Offcut (\d+)/)[1]+start,2400)
+}
