@@ -7,7 +7,7 @@ Download [the interactive model](models/Patio-v22.html) and open the saved file 
 ## Using the model
 
 - **View** controls the camera, construction layers and presets. Use Top to orient the house wall across the top of the screen.
-- **Measure** opens sleeper heights, surface levels, spot readings and cut dimensions. Untick pavers, mortar and GAP20 in succession to measure each underlying surface. The inside house corner is (0, 0). X increases to the right and Y towards the path.
+- **Measure → Surface levels** opens the grid in top view. Tap anywhere on the paving for a spot reading. Turn off Grid coordinates for simpler labels while keeping the selected point’s coordinates. Untick pavers, mortar and GAP20 in succession to measure each underlying surface. The inside house corner is (0, 0). X increases to the right and Y towards the path.
 - **Configure** controls falls, depths and soil clearances. Original measurements are under Advanced. Changing the working beam preserves surveyed ground elevations.
 - **Construction reports** opens five printable reports. Choose one or all, then Print / PDF. Reopen the panel after editing settings. Enter both front readings for cut and fill. Blank inputs mean unknown ground levels.
 

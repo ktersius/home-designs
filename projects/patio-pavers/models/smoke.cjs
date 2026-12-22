@@ -7,7 +7,7 @@ function element(){
 }
 for(const m of html.split('<script>')[0].matchAll(/<[^>]*?\bid="?([\w-]+)[^>]*>/g))el[m[1]]=Object.assign(element(),{value:m[0].match(/value="([^"]*)"/)?.[1]||''})
 el.kind.value='none'
-el.mount.value='sleeper';el.showGrid.checked=el.showValues.checked=true
+el.mount.value='sleeper';el.gridCoords.checked=el.showGrid.checked=el.showValues.checked=true
 global.document={getElementById:id=>el[id],createElement:element,querySelector:element,addEventListener(){},removeEventListener(){},documentElement:element()}
 global.window=global;global.self=global;global.devicePixelRatio=1;global.ResizeObserver=class{observe(){}}
 const events={},storage={};global.addEventListener=(k,f)=>events[k]=f;global.localStorage={setItem:(k,v)=>storage[k]=v,getItem:k=>storage[k]||null}
@@ -19,9 +19,10 @@ const src=html.split('<script>')[1].split('</script>')[0].replace('Dr=new fh({an
 new Function('renderer',src)(renderer)
 assert.equal(+el.beam.value,140);assert.equal(el.paneView.hidden,false);assert.equal(el.paneMeasure.hidden,true);el.tabMeasure.onclick()
 el.measure.checked=true;el.measure.onchange()
-for(let mode of ['setout','timber','aggregate','spot','levels','risers','cuts','sizes']){
+for(let mode of ['setout','timber','aggregate','levels','risers','cuts','sizes']){
  labels.length=0;el.kind.value=mode;el.kind.onchange()
- if(mode==='spot'){
+ if(mode==='aggregate'){
+ assert(!html.includes('value="spot"'))
  assert(labels.includes('(0, 0)'))
  assert(labels.includes('(5500, 3060)'))
  assert(labels.includes('(1833.3, 1530)'))
@@ -29,6 +30,12 @@ for(let mode of ['setout','timber','aggregate','spot','levels','risers','cuts','
  el.beam.value='140';el.beam.oninput()
  const click={isPrimary:true,clientX:475,clientY:330};for(const type of ["pointerdown","pointerup"])listeners[type][0](click);assert.match(el.aggSpot.textContent,/tape/);assert(labels.includes(el.aggSpot.textContent.match(/\([0-9.]+, [0-9.]+\)/)[0]))
  assert.match(el.aggTitle.textContent,/Finished paving/)
+ const schedule=el.aggRows.innerHTML
+ labels.length=0;el.gridCoords.checked=false;el.gridCoords.onchange()
+ assert(!labels.includes('(0, 0)'))
+ assert(labels.includes(el.aggSpot.textContent.match(/\([0-9.]+, [0-9.]+\)/)[0]))
+ assert.equal(el.aggRows.innerHTML,schedule)
+ el.gridCoords.checked=true;el.gridCoords.onchange()
  for(const [id,title,reading] of [['seePaving','Top of mortar','41.8'],['seeMortar','Compacted GAP20','64.8'],['seeBase','Prepared ground','124.8']]){
  el[id].checked=false;el[id].onchange()
  assert(el.aggTitle.textContent.includes(title))
