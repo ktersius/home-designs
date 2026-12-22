@@ -131,3 +131,27 @@ layout.split('class="stockCard"').slice(1,11).forEach((card,i)=>{
  assert.deepEqual([...card.matchAll(/data-mark="(\d+)"/g)].map(m=>+m[1]),expected)
  assert.equal(+card.match(/Offcut\s+(\d+)/)[1]+start,2400)
 })
+
+async function testFullScreen(){
+ const root=document.documentElement
+ el.sidebar.hidden=false
+ for(const method of [undefined,async()=>{throw Error('denied')},async()=>{document.fullscreenElement=root}]){
+  root.requestFullscreen=method
+  document.exitFullscreen=async()=>{document.fullscreenElement=null}
+  await el.fullScreen.onclick()
+  assert(el.sidebar.hidden)
+  assert.equal(el.fullScreen.title,'Exit full screen')
+  el.collapse.onclick()
+  assert(!el.sidebar.hidden)
+  await el.fullScreen.onclick()
+  assert(!el.sidebar.hidden)
+  assert.equal(el.fullScreen.title,'Full screen')
+  assert(!document.fullscreenElement)
+ }
+ el.collapse.onclick()
+ await el.fullScreen.onclick()
+ await el.fullScreen.onclick()
+ assert(el.sidebar.hidden)
+ console.log('Full screen and menu restoration passed')
+}
+testFullScreen().catch(error=>{console.error(error);process.exitCode=1})
