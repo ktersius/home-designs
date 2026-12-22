@@ -1,8 +1,8 @@
 const fs=require('fs'), assert=require('node:assert/strict')
 const html=fs.readFileSync('Patio-v22.html','utf8')
-const el={}
+const el={},labels=[]
 function element(){
- const context=new Proxy({measureText:()=>({width:80})},{get:(o,k)=>o[k]||(()=>{})})
+ const context=new Proxy({fillText:value=>labels.push(value),measureText:()=>({width:80})},{get:(o,k)=>o[k]||(()=>{})})
  return {set id(k){el[k]=this},dataset:{},style:{},classList:{toggle(){},add(){},remove(){}},children:[],clientWidth:950,clientHeight:660,append(){},appendChild(){},getContext:()=>context,add(){},addEventListener(){},removeEventListener(){},setAttribute(){},getRootNode(){return this},value:'',getScreenCTM(){return {inverse(){return {}}}}}
 }
 for(const m of html.split('<script>')[0].matchAll(/<[^>]*?\bid="?([\w-]+)[^>]*>/g))el[m[1]]=Object.assign(element(),{value:m[0].match(/value="([^"]*)"/)?.[1]||''})
@@ -20,15 +20,19 @@ new Function('renderer',src)(renderer)
 assert.equal(+el.beam.value,140);assert.equal(el.paneView.hidden,false);assert.equal(el.paneMeasure.hidden,true);el.tabMeasure.onclick()
 el.measure.checked=true;el.measure.onchange()
 for(let mode of ['setout','timber','aggregate','spot','levels','risers','cuts','sizes']){
- el.kind.value=mode;el.kind.onchange()
+ labels.length=0;el.kind.value=mode;el.kind.onchange()
  if(mode==='spot'){
+ assert(labels.includes('(0, 0)'))
+ assert(labels.includes('(5500, 3060)'))
+ assert(labels.includes('(1833.3, 1530)'))
+ labels.length=0
  el.beam.value='140';el.beam.oninput()
- const click={isPrimary:true,clientX:475,clientY:330};for(const type of ["pointerdown","pointerup"])listeners[type][0](click);assert.match(el.aggSpot.textContent,/tape/)
+ const click={isPrimary:true,clientX:475,clientY:330};for(const type of ["pointerdown","pointerup"])listeners[type][0](click);assert.match(el.aggSpot.textContent,/tape/);assert(labels.includes(el.aggSpot.textContent.match(/\([0-9.]+, [0-9.]+\)/)[0]))
  assert.match(el.aggTitle.textContent,/Finished paving/)
  for(const [id,title,reading] of [['seePaving','Top of mortar','41.8'],['seeMortar','Compacted GAP20','64.8'],['seeBase','Prepared ground','124.8']]){
  el[id].checked=false;el[id].onchange()
  assert(el.aggTitle.textContent.includes(title))
- assert.match(el.aggSpot.textContent,/tape/)
+ assert.match(el.aggSpot.textContent,/tape/);assert(labels.includes(el.aggSpot.textContent.match(/\([0-9.]+, [0-9.]+\)/)[0]))
  assert(el.aggRows.innerHTML.includes('↓ '+reading+' mm'))
  }
  el.seeBase.checked=true;el.seeBase.onchange()
