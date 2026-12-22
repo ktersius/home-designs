@@ -26,7 +26,12 @@ aside details{padding:12px 0;border-top:1px solid var(--line);margin:0}
 aside section{padding:10px 0}aside select{max-width:100%;padding:7px;font:inherit}
 #paneMeasure:has(#aggPanel:not([hidden])){display:block}
 @media print{aside:has(#aggPanel:not([hidden]))>#paneMeasure{display:block!important}#paneMeasure>:not(#aggPanel){display:none!important}}
-#kind{width:100%}#beam[readonly]{opacity:.8}#marks td:last-child{white-space:nowrap;font-weight:650;color:var(--accent)}#legend{font-size:13px} #collapse{position:absolute;right:10px;top:10px;z-index:6;font-size:13px;box-shadow:0 1px 6px #0002}
+#kind{width:100%}#beam[readonly]{opacity:.8}#marks td:last-child{white-space:nowrap;font-weight:650;color:var(--accent)}#legend{font-size:13px} #screenTools{position:absolute;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));display:flex;gap:6px;z-index:6}
+#screenTools button{font-size:13px;min-height:44px;min-width:44px;box-shadow:0 1px 6px #0002}
+#fullScreen{display:grid;place-items:center}
+#view[data-expanded="yes"] footer{display:none}
+#view[data-expanded="yes"]{padding-bottom:env(safe-area-inset-bottom)}
+
 body:has(#sidebar[hidden]) main{width:100%;height:100dvh}
 #reset,#resetCam{margin:12px 0;width:100%}
 #tabs{margin:0}
@@ -37,7 +42,7 @@ body:has(#sidebar[hidden]) main{width:100%;height:100dvh}
 #reportBody section:has(.cutSheet){padding:0;border:0}
 #reportBody section:has(.cutSheet)>small,#reportBody section:has(.cutSheet)>h2{display:none}
 @media print{#reportBody .cutSheet{width:100%;height:auto;min-width:0;max-height:93vh;box-shadow:none;break-inside:avoid;margin:0}#reportBody .cutSheet+.cutSheet{break-before:page}#reportBody section:has(.cutSheet){margin:0}}</style>
-<main id=view><button id="collapse" aria-expanded="true" aria-controls="sidebar">Hide menu</button><div id=stage><canvas id="overlay" hidden></canvas></div><div id="legend" hidden>Plan dimensions · mm</div><footer>Drag to rotate · Pinch or scroll to zoom · Two fingers to pan</footer></main><aside id="sidebar"><header><h1>Patio pavers <small>V22</small></h1>
+<main id=view><div id="screenTools"><button id="collapse" aria-expanded="true" aria-controls="sidebar">Hide menu</button><button id="fullScreen" title="Full screen" aria-label="Full screen"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path id="screenIcon" d="M9 3H3v6M15 3h6v6M3 15v6h6M21 15v6h-6"/></svg></button></div><div id=stage><canvas id="overlay" hidden></canvas></div><div id="legend" hidden>Plan dimensions · mm</div><footer>Drag to rotate · Pinch or scroll to zoom · Two fingers to pan</footer></main><aside id="sidebar"><header><h1>Patio pavers <small>V22</small></h1>
 <div id="tabs"><button id="tabView">View</button><button id="tabMeasure">Measure</button><button id="tabConfigure">Configure</button></div><button id="reports">Construction reports ↗</button></header>
 <div id="paneView"><div id="top"><div id="modes"></div><details id="lens" hidden><summary>Field of view</summary><select id="fov" aria-label="Perspective field of view"><option value="24">Narrow 24°</option><option selected value="38">Normal 38°</option><option value="55">Wide 55°</option></select></details></div><nav id=buttons></nav><label>Preset<select id="layerPreset"><option value="full">Finished patio</option><option value="timber">Sleepers only</option><option value="base">Aggregate preparation</option><option value="layout">Paving layout</option><option value="site">Existing site</option><option value="custom" disabled>Custom</option></select></label><div id="layersPanel"></div><button id="resetCam">Reset camera</button><p class="caution">Concept only. Entry rises vary. Review the approach and crossfall before construction. Check drainage, house clearances and edge support separately.</p>
 </div>
@@ -4670,12 +4675,46 @@ function restoreWorkspace(){
  It.update();vh()
  }catch{}
 }
-Se("collapse").onclick=()=>{
- const side=Se("sidebar")
- side.hidden=!side.hidden
- Se("collapse").textContent=side.hidden?"Show menu":"Hide menu"
- Se("collapse").setAttribute("aria-expanded",String(!side.hidden))
+function setMenuHidden(hidden){
+ Se("sidebar").hidden=hidden
+ Se("collapse").textContent=hidden?"Show menu":"Hide menu"
+ Se("collapse").setAttribute("aria-expanded",String(!hidden))
  vh()
+}
+Se("collapse").onclick=()=>setMenuHidden(!Se("sidebar").hidden)
+{
+ const root=document.documentElement,button=Se("fullScreen")
+ let expanded=false,previousHidden=false
+ function display(active){
+  expanded=active
+  Se("view").dataset.expanded=active?"yes":"no"
+  const label=active?"Exit full screen":"Full screen"
+  button.title=label
+  button.setAttribute("aria-label",label)
+  Se("screenIcon").setAttribute("d",active?"M3 9h6V3M15 3v6h6M3 15h6v6M15 21v-6h6":"M9 3H3v6M15 3h6v6M3 15v6h6M21 15v6h-6")
+  setMenuHidden(active||previousHidden)
+ }
+ button.onclick=async()=>{
+  if(expanded){
+   if(document.fullscreenElement===root){
+    try{await document.exitFullscreen()}catch{return}
+   }
+   if(expanded)display(false)
+   return
+  }
+  previousHidden=Se("sidebar").hidden
+  display(true)
+  // Keep the viewport layout when native fullscreen is unavailable or denied.
+  if(root.requestFullscreen){
+   try{await root.requestFullscreen()}catch{}
+  }
+ }
+ document.addEventListener("fullscreenchange",()=>{
+  if(expanded&&!document.fullscreenElement)display(false)
+ })
+ document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&expanded&&!document.fullscreenElement&&!Se("reportDialog").open)display(false)
+ })
 }
 Se("resetCam").onclick=()=>{
  Tp=38;Se("fov").value="38";Rp("Orthographic");ra("Isometric")
