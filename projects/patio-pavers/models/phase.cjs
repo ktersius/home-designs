@@ -62,3 +62,17 @@ for(const [paving,mortar,layers,depth] of [[true,true,true,0],[false,true,true,3
  for(const tile of entry)for(const face of tile.polygons.slice(0,2))for(const [u,v,z] of face.vertices)
  assert(Math.abs(surfaceZ(cfg,u+3125,2100-v,'Left')-(z-depth))<1e-6)
 }
+// Compare each left cut mark with the corresponding 3D edge.
+const leftCuts=new Function('aggZ',extract('function leftCuts','function RR()')+';return leftCuts')(aggZ)
+for(const cfg of [opt,{...opt,bed:115,cross:145,pathFall:270}]){
+ const mesh=geom({...cfg,paving:true,mortar:false,layers:false,wood:false,concrete:false,fill:false})
+ leftCuts(cfg).forEach(([l,r],index)=>{
+  const tile=mesh[46+2*index], [a,b,c]=tile.polygons[0].vertices,d=tile.polygons[1].vertices[2]
+  for(const [edge,start,end] of [[l,a,b],[r,d,c]]){
+   assert(Math.abs(edge.depth-Math.hypot(...start.map((v,i)=>v-end[i])))<1e-7)
+   assert(Math.abs((4155-edge.x/10-edge.end)/Math.hypot(1,.1)-85)<1e-7)
+  }
+  assert.equal(r.x-l.x,600)
+  if(cfg===opt) console.log(l.depth.toFixed(1),r.depth.toFixed(1))
+ })
+}
