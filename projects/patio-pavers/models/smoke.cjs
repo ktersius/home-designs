@@ -79,3 +79,15 @@ el.bed.value=125;el.bed.onchange();assert.equal(+el.beam.value,170)
 el.mount.value='sleeper';el.mount.onchange();assert.equal(+el.beam.value,165)
 el.tabView.onclick();assert(!el.measure.checked)
 console.log('Phase 3 laser modes and tab visibility passed')
+el.reportDialog.showModal=()=>{el.reportDialog.open=true}
+el.reportDialog.close=()=>{el.reportDialog.open=false}
+el.reportType.value="all";el.reports.onclick()
+assert(el.reportDialog.open)
+assert.equal(el.reportBody.innerHTML.split('<section>').length,6)
+assert.match(el.reportBody.innerHTML,/Volume pending both front/)
+assert(!/undefined|NaN/.test(el.reportBody.innerHTML))
+for(let i=0;i<5;i++){
+ el.reportType.value=String(i);el.reportType.onchange()
+ assert.equal(el.reportBody.innerHTML.split('<section>').length,2)
+}
+el.closeReport.onclick();assert(!el.reportDialog.open)
