@@ -14,6 +14,7 @@ const events={},storage={};global.addEventListener=(k,f)=>events[k]=f;global.loc
 global.DOMPoint=class{constructor(x,y){this.x=x;this.y=y}matrixTransform(){return this}}
 const renderer={domElement:element(),setPixelRatio(){},setClearColor(){},setSize(){},render(){}}
 renderer.domElement.ownerDocument=document
+const listeners={};renderer.domElement.addEventListener=(type,fn)=>{(listeners[type]??=[]).push(fn)};renderer.domElement.getBoundingClientRect=()=>({left:0,top:0,width:950,height:660})
 const src=html.split('<script>')[1].split('</script>')[0].replace('Dr=new fh({antialias:!0})','Dr=renderer')
 new Function('renderer',src)(renderer)
 assert.equal(+el.beam.value,140);assert.equal(el.paneView.hidden,false);assert.equal(el.paneMeasure.hidden,true);el.tabMeasure.onclick()
@@ -22,8 +23,16 @@ for(let mode of ['setout','timber','aggregate','spot','levels','risers','cuts','
  el.kind.value=mode;el.kind.onchange()
  if(mode==='spot'){
  el.beam.value='140';el.beam.oninput()
- el.aggSvg.onclick({clientX:5500,clientY:3060})
- assert.match(el.aggSpot.textContent,/tape 236/)
+ const click={isPrimary:true,clientX:475,clientY:330};for(const type of ["pointerdown","pointerup"])listeners[type][0](click);assert.match(el.aggSpot.textContent,/tape/)
+ assert.match(el.aggTitle.textContent,/Finished paving/)
+ for(const [id,title,reading] of [['seePaving','Top of mortar','41.8'],['seeMortar','Compacted GAP20','64.8'],['seeBase','Prepared ground','124.8']]){
+ el[id].checked=false;el[id].onchange()
+ assert(el.aggTitle.textContent.includes(title))
+ assert.match(el.aggSpot.textContent,/tape/)
+ assert(el.aggRows.innerHTML.includes('↓ '+reading+' mm'))
+ }
+ el.seeBase.checked=true;el.seeBase.onchange()
+ assert(el.aggRows.innerHTML.includes("↓ 236 mm"))
  }
 }
 assert.match(el.marks.innerHTML,/AC/)

@@ -20,7 +20,7 @@ for(let extra of [true,false]){
  assert(bins.length<=11&&bins.every(b=>b.left>=0&&b.left+b.cuts.reduce((a,c)=>a+c.mm+4,0)===2400))
  console.log(extra,bins.length,bins.map(b=>b.left))
 }
-const {aggZ,gridPoints}=new Function(extract('function aggZ','function renderAggregate')+';return {aggZ,gridPoints}')()
+const {aggZ,gridPoints}=new Function(extract('function aggZ','const mirrors')+';return {aggZ,gridPoints}')()
 assert.equal(gridPoints(3,2).length,22)
 assert.equal(gridPoints(4,3).length,30)
 assert(Math.abs(aggZ(opt,0,0,'Main')-75.2)<1e-6)
@@ -28,11 +28,16 @@ assert.equal(aggZ(opt,5500,3060,'Main'),-96)
 assert(Math.abs(aggZ(opt,6000,2500,'Landing')+238.4)<1e-6)
 const zoneAt=new Function(extract('function aggZones','let spot=null')+';return zoneAt')()
 for(let [x,y,zone] of [[3000,2500,'Main'],[600,3400,'Left'],[5200,3300,'Landing'],[5600,2500,'Landing'],[5600,1700,undefined],[2300,3400,undefined],[5525,2500,undefined]])assert.equal(zoneAt(x,y),zone)
-const render=new Function('Se','be','PR','beamDown',extract('function aggZ','Se(\x27aggSvg\x27).style.cursor')+';return p=>{spot=p;renderAggregate()}')(Se,{...opt,base:60},()=>140,beamDown)
-Se('measure').checked=true;Se('kind').value='spot';Se('aggX').value=3;Se('aggY').value=2
-render([5500,3060]);assert.match(Se('aggSpot').textContent,/tape 236/)
-Se('earth').checked=true;render([0,0]);assert.match(Se('aggSpot').textContent,/ground tape 124.8/)
-render([3000,3500]);assert.match(Se('aggSpot').textContent,/Outside/)
+const {surfaceZ,hitSurface}=new Function(extract('function aggZ','const mirrors')+extract('function hitSurface','let tapStart')+';return {surfaceZ,hitSurface}')()
+for(const [paving,mortar,layers,depth] of [[true,true,true,0],[false,true,true,37],[false,false,true,60],[false,false,false,120],[true,false,false,0]]){
+ const config={...opt,paving,mortar,layers,base:60}
+ for(const [x,y,z] of gridPoints(3,2))assert(Math.abs(surfaceZ(config,x,y,z)-aggZ(opt,x,y,z)-60+depth)<1e-7)
+ for(const [x,y] of [[1400,1000],[500,3300],[5900,2500],[5200,3300]]){
+ const level=surfaceZ(config,x,y,zoneAt(x,y))
+ const [a,b]=hitSurface(config,{x:x-3125-100,y:2100-y-100,z:level+1000},{x:.1,y:.1,z:-1})
+ assert(Math.hypot(a-x,b-y)<0.001)
+ }
+}
 const {earthTotals,areaSummary,baseTable}=new Function(extract('function aggZ','let spot=null')+extract('function earthTotals','function RR()')+';return {earthTotals,areaSummary,baseTable}')()
 const b={...opt,base:60},areas=areaSummary(b)
 assert(Math.abs(areas.Main-16.83)<1e-9)
