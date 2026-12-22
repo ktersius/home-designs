@@ -21,6 +21,10 @@ assert.equal(+el.beam.value,140);assert.equal(el.paneView.hidden,false);assert.e
 el.measure.checked=true;el.measure.onchange()
 for(let mode of ['setout','timber','aggregate','levels','risers','cuts','sizes']){
  labels.length=0;el.kind.value=mode;el.kind.onchange()
+ if(mode==='sizes'){
+ for(const mm of ['4,345','1,232','6,250','2,230'])assert(labels.includes(mm),mm)
+ for(const mm of ['5,500','3,060'])assert(labels.filter(v=>v===mm).length>=2,mm)
+ }
  if(mode==='timber'){
  const dimensions=new Set(labels.filter(v=>/^[A-Z]\d? · \d+ × 200 × 75$/.test(v)))
  assert.equal(dimensions.size,16)

@@ -4440,7 +4440,15 @@ function sa(){Dr.render(Sh,at),_h()}function _h(){renderAggregate();let n=Se("ov
  const timberBoards=Ap.default(be).boards
  const dimension=id=>id+" · "+Math.round(sleeperLength(timberBoards[id]))+" × 200 × 75"
  const timberLabel=id=>dimension(id)+(timberBoards[id+"2"]?"|"+dimension(id+"2"):"")
- for(let[A,N,Y]of[[2242,3088,"G"],[4415,3088,"F"],[5527,1900,"S"],[5527,375,"H"],[5907,2192,"T"],[1257,3530,"L"],[4917,3335,"R"],[6212,2800,"E"]]){let B=["E","T"].includes(Y)?D(A):["R","L"].includes(Y)?P(A,3135)+(D(A)-P(A,3135))*(N-3135)/(x(A)-75*Math.sqrt(1.01)-3135):P(A,N);L(p(A,N,B),timberLabel(Y),"FS".includes(Y)?u:"RT".includes(Y)?d:h,0,0)}for(let[A,N]of[615,2105,3972.5,5607.5].entries())L(p(N,x(N)-38,D(N)),dimension("P"+(A+1)),h,0,15)}else if(a==="sizes"){M(p(0,0,650),p(6250,0,650),"6,250",-k);for(let[A,N,Y]of[[4965,6250,"1,285"],[1230,4965,"3,735"],[0,1230,"1,230"]])M(I(A),I(N),Y,k,u);M(p(0,0,650),p(0,4155,650),"4,155",k),M(F(6250,0),I(6250),"3,530",-k),M(F(0,1530),F(5500,1530),"5,500"),M(F(1790,0),F(1790,3060),"3,060"),M(F(5500,0),F(5500,2230),"2,230",k)}else if(a==="levels")for(let[A,N]of[0,1230,4965,6250].entries()){let Y=["A","B*","C*","D"][A];L(p(N,x(N),w(N)),Y+" "+q(w(N)),u,0,25),L(I(N),q(D(N)),d,0,-24)}else if(a==="risers"){for(let[A,N]of[[4965,3135],[5575,3135],[5575,2230]]){let Y=F(A,N),B=p(A,N,D(A)),V=S(Y,B);V&&_(...V[0].slice(0,2),...V[1].slice(0,2),d),L(V?V[0]:Y,q(P(A,N)-D(A)),d,0,-22)}for(let A of[4965,6250])L(I(A),q(D(A)-w(A)),u,0,26)}else{for(const [left,right] of leftCuts(be)){
+ for(let[A,N,Y]of[[2242,3088,"G"],[4415,3088,"F"],[5527,1900,"S"],[5527,375,"H"],[5907,2192,"T"],[1257,3530,"L"],[4917,3335,"R"],[6212,2800,"E"]]){let B=["E","T"].includes(Y)?D(A):["R","L"].includes(Y)?P(A,3135)+(D(A)-P(A,3135))*(N-3135)/(x(A)-75*Math.sqrt(1.01)-3135):P(A,N);L(p(A,N,B),timberLabel(Y),"FS".includes(Y)?u:"RT".includes(Y)?d:h,0,0)}for(let[A,N]of[615,2105,3972.5,5607.5].entries())L(p(N,x(N)-38,D(N)),dimension("P"+(A+1)),h,0,15)}else if(a==="sizes"){M(p(0,0,650),p(6250,0,650),"6,250",-k);for(let[A,N,Y]of[[4965,6250,"1,285"],[1230,4965,"3,735"],[0,1230,"1,230"]])M(I(A),I(N),Y,k,u);M(p(0,0,650),p(0,4155,650),"4,155",k),M(F(6250,0),I(6250),"3,530",-k),M(F(0,1530),F(5500,1530),"5,500"),M(F(1790,0),F(1790,3060),"3,060"),M(F(5500,0),F(5500,2230),"2,230",k);
+ const {H,G,F:front,S:side,E}=Ap.default(be).boards
+ // Dimension the plan spans without grade or cutting allowances.
+ const span=(start,end,axis,offset)=>M(p(...start),p(...end),Math.round(Math.abs(end[axis]-start[axis])).toLocaleString('en-NZ'),offset,u)
+ span([0,0,P(0,0)],H[0],0,-k)
+ span(G[0],front[1],0,k)
+ span(H[1],side[3],1,-k)
+ span(E[0],E[2],1,k)
+}else if(a==="levels")for(let[A,N]of[0,1230,4965,6250].entries()){let Y=["A","B*","C*","D"][A];L(p(N,x(N),w(N)),Y+" "+q(w(N)),u,0,25),L(I(N),q(D(N)),d,0,-24)}else if(a==="risers"){for(let[A,N]of[[4965,3135],[5575,3135],[5575,2230]]){let Y=F(A,N),B=p(A,N,D(A)),V=S(Y,B);V&&_(...V[0].slice(0,2),...V[1].slice(0,2),d),L(V?V[0]:Y,q(P(A,N)-D(A)),d,0,-22)}for(let A of[4965,6250])L(I(A),q(D(A)-w(A)),u,0,26)}else{for(const [left,right] of leftCuts(be)){
  const start=edge=>p(edge.x,edge.start,edge.z0)
  M(start(left),start(right),"600",-k)
  for(const edge of [left,right])M(start(edge),p(edge.x,edge.end,edge.z1),edge.depth.toFixed(1),edge===left?k:-k)
