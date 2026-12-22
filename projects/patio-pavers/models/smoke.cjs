@@ -21,6 +21,13 @@ assert.equal(+el.beam.value,140);assert.equal(el.paneView.hidden,false);assert.e
 el.measure.checked=true;el.measure.onchange()
 for(let mode of ['setout','timber','aggregate','levels','risers','cuts','sizes']){
  labels.length=0;el.kind.value=mode;el.kind.onchange()
+ if(mode==='timber'){
+ const dimensions=new Set(labels.filter(v=>/^[A-Z]\d? · \d+ × 200 × 75$/.test(v)))
+ assert.equal(dimensions.size,16)
+ assert(dimensions.has('F · 2310 × 200 × 75'))
+ assert(dimensions.has('F2 · 610 × 200 × 75'))
+ assert(dimensions.has('P1 · 1237 × 200 × 75'))
+ }
  if(mode==='aggregate'){
  assert(!html.includes('value="spot"'))
  assert(labels.includes('(0, 0)'))
