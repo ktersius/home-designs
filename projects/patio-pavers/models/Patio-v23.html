@@ -54,7 +54,7 @@ body:has(#sidebar[hidden]) main{width:100%;height:100dvh}
 <p id="which"></p>
 <details><summary>Point locations in mm</summary><p>X runs right from the left wall. Depth runs from the house towards the path.</p><table><thead><tr><th>ID</th><th>X</th><th>Depth</th></tr></thead><tbody id="coord"></tbody></table></details>
 <p>Rounded model targets only. Recheck A and the actual path levels before marking timber. If the beam is too low, raise it and remeasure its height above A.</p></div></section>
-<section id="aggPanel" hidden><div id="stack"><label>Pavers<input id="seePaving" type="checkbox"></label><label>Mortar<input id="seeMortar" type="checkbox"></label><label>GAP20<input id="seeBase" type="checkbox"></label></div><label>Reading mode<select id="surfaceReading"><option value="surface" selected>Direct surface</option><option value="stakes">String line / stakes</option></select></label><label id="blockRow" hidden>Measuring block (mm)<input id="stakeBlock" type="number" min="0" step="any" value="120"></label><b id="aggTitle"></b><p id="stakeGuide" hidden></p><p id="aggSpot" aria-live="polite"></p><label>Divisions across<input id="aggX" type="number" min="1" max="12" value="3"></label><label>Divisions out<input id="aggY" type="number" min="1" max="12" value="2"></label><label>Show grid<input type="checkbox" id="showGrid" checked></label><label>Show readings<input type="checkbox" id="showValues" checked></label><label>Grid coordinates<input type="checkbox" id="gridCoords" checked></label><button id="aggPrint">Print readings</button><p>X runs right along the house. Y runs out towards the path. Read down from the beam unless marked ↑ above. Levels are relative to A.</p><table><thead><tr><th id="aggAreaHead">Area</th><th>X</th><th>Y</th><th id="aggLevelHead">Level</th><th id="aggTapeHead">Tape</th></tr></thead><tbody id="aggRows"></tbody></table></section><section id="woodPanel" hidden><button hidden id="frame">Show sleeper plan</button><p><b id="usage"></b> of 11</p><details><summary>Stock layout · rough blanks in mm</summary>
+<section id="aggPanel" hidden><div id="stack"><label>Pavers<input id="seePaving" type="checkbox"></label><label>Mortar<input id="seeMortar" type="checkbox"></label><label>GAP20<input id="seeBase" type="checkbox"></label></div><label>Reading mode<select id="surfaceReading"><option value="surface" selected>Direct surface</option><option value="stakes">String line / stakes</option></select></label><label id="blockRow" hidden>Measuring block (mm)<input id="stakeBlock" type="number" min="0" step="any" value="120"></label><b id="aggTitle"></b><p id="stakeGuide" hidden></p><p id="aggSpot" aria-live="polite"></p><label>Divisions across<input id="aggX" type="number" min="1" max="12" value="3"></label><label>Divisions out<input id="aggY" type="number" min="1" max="12" value="2"></label><label>Show grid<input type="checkbox" id="showGrid" checked></label><label>Show readings<input type="checkbox" id="showValues" checked></label><label>Grid coordinates<input type="checkbox" id="gridCoords" checked></label><button id="aggPrint">Print readings</button><p>X runs right along the house. Y runs out towards the path. Read down from the beam unless marked ↑ above. Levels are relative to A.</p><table><thead><tr><th id="aggAreaHead">Area</th><th>X</th><th>Y</th><th id="aggLevelHead">Level</th><th id="aggTapeHead">Tape</th><th id="aggSurfaceTapeHead" hidden>Laser to surface</th></tr></thead><tbody id="aggRows"></tbody></table></section><section id="woodPanel" hidden><button hidden id="frame">Show sleeper plan</button><p><b id="usage"></b> of 11</p><details><summary>Stock layout · rough blanks in mm</summary>
 <p>Dark brown lower pieces sit directly under their matching boards. H2 and S2 follow the whole side. T2 sits below the lowered end return. F2 covers the final 610 mm beside the entry. Blanks include trimming allowance. The P2 / P3 joint is 2,980 mm from the left.</p>
 <table><thead><tr><th>Stock</th><th>Blanks (mm)</th><th>Left</th></tr></thead><tbody id="stockRows"></tbody></table><p>Lengths include 20 mm for trimming, rounded up to 5 mm. Offcuts allow 4 mm per cut. Assumes usable 2,400 × 200 × 75 sleepers and 4 mm saw loss per blank. Mark final lengths and end angles on site. Support posts and fixings excluded. The returns require restraint. Structural capacity has not been checked.</p></details></section><section id="pathPanel" hidden><b>Path levels · mm</b><p>Elevations from A. Tape to path.</p><table id="stations"></table><p>* Garden corners B and C assume a straight fall. Tape readings use the working beam. Values follow the selected model.</p>
 </section><div id=summary hidden></div>
@@ -4359,7 +4359,7 @@ function stakeGrid(nx,ny){
 }
 function stakeInstruction(surface,depth){
  const relation=lastBlock-depth
- return 'Mark the string at the indicated vertical distance from the working laser. Hold the '+lastBlock+' mm block vertically below the string to check '+surface.toLowerCase()+'. '+(relation===0?'String line equals finished paving.':'String line is '+Math.abs(relation)+' mm '+(relation>0?'above':'below')+' finished paving.')+' Keep each string within its own surface area; do not bridge changes of slope or steps. ↑ means the mark is above the laser: raise and recalibrate the beam.'
+ return 'Measure down vertically from the laser to the reading labelled String, and attach the string to that mark. The separate Surface reading is the laser-to-target-surface distance. Hold the '+lastBlock+' mm block vertically below the string to check '+surface.toLowerCase()+'. '+(relation===0?'String line equals finished paving.':'String line is '+Math.abs(relation)+' mm '+(relation>0?'above':'below')+' finished paving.')+' Keep each string within its own surface area; do not bridge changes of slope or steps. ↑ means the mark is above the laser: raise and recalibrate the beam.'
 }
 function coordinates(x,y){return '('+(+x.toFixed(1))+', '+(+y.toFixed(1))+')'}
 function measuringSurface(){return Se('measure').checked&&Se('kind').value==='aggregate'}
@@ -4381,8 +4381,9 @@ function renderAggregate(){
  Se('stakeGuide').textContent=stakeInstruction(surface,depth)
  Se('aggAreaHead').textContent=stakes?'Stake / area':'Area'
  Se('aggLevelHead').textContent=stakes?'Line level':'Level'
- Se('aggTapeHead').textContent=stakes?'Laser to line':'Tape'
- Se('legend').textContent=(stakes?'Stake marks · '+lastBlock+' mm above '+surface.toLowerCase():surface)+' · Tap for a reading · (0, 0) at house corner · mm'
+ Se('aggTapeHead').textContent=stakes?'Laser to string':'Tape'
+ Se('aggSurfaceTapeHead').hidden=!stakes
+ Se('legend').textContent=(stakes?'Laser ↓ to string-line mark · '+lastBlock+' mm above '+surface.toLowerCase():surface)+' · Tap for a reading · (0, 0) at house corner · mm'
  Se('aggTitle').textContent=surface+' · '+depth+' mm below finished paving · beam '+fmt(PR())+' mm from A'+(stakes?' · '+lastBlock+' mm block':'')
  const field=Se('aggSpot')
  field.textContent='Tap the model for a reading. Drag to rotate.'
@@ -4391,14 +4392,14 @@ function renderAggregate(){
  if(!z)field.textContent='Outside paving. Tap inside the patio or an entry.'
  else{
  const level=surfaceZ(be,x,y,z)
- field.textContent=z+' '+coordinates(x,y)+' · surface level '+fmt(level)+' mm from A · '+(stakes?'string line '+fmt(level+lastBlock)+' mm from A · laser to line '+tape(level+lastBlock):'tape '+tape(level))
+ field.textContent=z+' '+coordinates(x,y)+' · surface level '+fmt(level)+' mm from A · '+(stakes?'laser to string '+tape(level+lastBlock)+' · laser to surface '+tape(level):'tape '+tape(level))
  }}
  const key=JSON.stringify([be,PR(),Se('aggX').value,Se('aggY').value,stakes,lastBlock])
  if(key===lastSurface)return
  lastSurface=key
  Se('aggRows').innerHTML=stakeGrid(divisions('aggX'),divisions('aggY')).map(([x,y,z,id])=>{
  const level=readingZ(be,x,y,z)
- return '<tr><td>'+(stakes?id+' · ':'')+z+'</td><td>'+fmt(x)+'</td><td>'+fmt(y)+'</td><td>'+fmt(level)+'</td><td>'+tape(level)+'</td></tr>'
+ return '<tr><td>'+(stakes?id+' · ':'')+z+'</td><td>'+fmt(x)+'</td><td>'+fmt(y)+'</td><td>'+fmt(level)+'</td><td>'+tape(level)+'</td>'+(stakes?'<td>'+tape(surfaceZ(be,x,y,z))+'</td>':'')+'</tr>'
  }).join('')
 }
 function hitSurface(b,origin,dir){
@@ -4438,18 +4439,26 @@ Dr.domElement.addEventListener('pointerup',e=>{
  spot=hitSurface(be,a,dir);sa()
 })
 Se('aggPrint').onclick=()=>window.print()
-Se('surfaceReading').onchange=()=>sa()
+let stakeModeOpened=false
+Se('surfaceReading').onchange=()=>{
+ if(stakeMode()&&!stakeModeOpened){
+  stakeModeOpened=true
+  for(const key of ['paving','mortar','layers'])Se(key).checked=be[key]=false
+  Se('layerPreset').value='custom'
+  oa()
+ }else sa()
+}
 Se('stakeBlock').onchange=()=>{
  const raw=Se('stakeBlock').value,n=Number(raw)
  if(raw!==''&&Number.isFinite(n)&&n>=0)lastBlock=n
  Se('stakeBlock').value=lastBlock;sa()
 }
 for(const id of ['aggX','aggY','showGrid','showValues','gridCoords'])Se(id).onchange=()=>{if(['aggX','aggY'].includes(id))Se(id).value=Math.min(12,Math.max(1,Math.round(+Se(id).value||1)));sa()}
-function sa(){Dr.render(Sh,at),_h()}function _h(){renderAggregate();let n=Se("overlay"),e=Se("measure").checked;if(n.hidden=!e,!e)return;let{w:t,h:i}=ia(),s=Math.min(2,devicePixelRatio),r=t<520,o=n.getContext("2d");(n.width!==Math.round(t*s)||n.height!==Math.round(i*s))&&(n.width=Math.round(t*s),n.height=Math.round(i*s)),o.setTransform(s,0,0,s,0,0),o.clearRect(0,0,t,i);let a=Se("kind").value,c=[],l=[],h="#064663",u="#00665b",d="#88431b";o.font="bold "+(r?12:14)+"px system-ui",o.textAlign="center",o.textBaseline="middle";let f=A=>[(1+A.x/A.w)*t/2,(1-A.y/A.w)*i/2,A.z/A.w,A],p=(A,N,Y)=>f(new vt(A-3125,2100-N,Y,1).applyMatrix4(at.matrixWorldInverse).applyMatrix4(at.projectionMatrix));function _(A,N,Y,B,V){o.beginPath(),o.moveTo(A,N),o.lineTo(Y,B),o.lineWidth=3.6,o.strokeStyle="#ffffffd9",o.stroke(),o.lineWidth=1.6,o.strokeStyle=V,o.stroke()}function m(A,N,Y){o.beginPath(),o.arc(A,N,3.3,0,7),o.fillStyle=Y,o.fill(),o.lineWidth=1.3,o.strokeStyle="white",o.stroke()}let g=([A,N,Y])=>Math.abs(Y)<=1&&A>=-2&&A<=t+2&&N>=-2&&N<=i+2,v=_h.cache||(_h.cache=new Map);function T(A,N,Y,B,V=0,K=0){const [reading,coords]=Y.split("|")
- let ie=Math.max(o.measureText(reading).width,coords?o.measureText(coords).width:0)/2+6,ne=coords?(r?17:19):(r?10:12),G=a+":"+y,se=v.get(G),le=A+V,we=N+K,re=(ft,At,ot)=>Math.max(At,Math.min(ot,ft)),Pe=se?le+se[0]*.72:le,ht=se?we+se[1]*.72:we,Le=[Pe],tt=[ht];for(let[ft,At,ot,Yt]of c)Le.push(ft-ot-ie-4,ft+ot+ie+4),tt.push(At-Yt-ne-4,At+Yt+ne+4);let Ye,Oe,Et=1/0;for(let ft of Le)for(let At of tt){let ot=re(ft,ie+2,t-ie-2),Yt=re(At,ne+2,i-ne-2),Pt=(ot-Pe)**2+(Yt-ht)**2;Pt>=Et||c.some(([un,dn,fn,z])=>Math.abs(un-ot)<ie+fn+3&&Math.abs(dn-Yt)<ne+z+3)||(Et=Pt,Ye=ot,Oe=Yt)}Ye===void 0&&(Ye=re(le,ie+2,t-ie-2),Oe=re(we,ne+2,i-ne-2)),v.set(G,[Ye-le,Oe-we]),c.push([Ye,Oe,ie,ne]),(Math.abs(Ye-A)>ie||Math.abs(Oe-N)>ne)&&_(A,N,Ye,Oe,B),l.push(()=>{o.fillStyle=B,o.beginPath(),o.roundRect(Ye-ie,Oe-ne,ie*2,ne*2,5),o.fill(),o.lineWidth=1,o.strokeStyle="white",o.stroke(),o.fillStyle="white",o.fillText(reading,Ye,Oe+(coords?-7:.5));if(coords){
+function sa(){Dr.render(Sh,at),_h()}function _h(){renderAggregate();let n=Se("overlay"),e=Se("measure").checked;if(n.hidden=!e,!e)return;let{w:t,h:i}=ia(),s=Math.min(2,devicePixelRatio),r=t<520,o=n.getContext("2d");(n.width!==Math.round(t*s)||n.height!==Math.round(i*s))&&(n.width=Math.round(t*s),n.height=Math.round(i*s)),o.setTransform(s,0,0,s,0,0),o.clearRect(0,0,t,i);let a=Se("kind").value,c=[],l=[],h="#064663",u="#00665b",d="#88431b";o.font="bold "+(r?12:14)+"px system-ui",o.textAlign="center",o.textBaseline="middle";let f=A=>[(1+A.x/A.w)*t/2,(1-A.y/A.w)*i/2,A.z/A.w,A],p=(A,N,Y)=>f(new vt(A-3125,2100-N,Y,1).applyMatrix4(at.matrixWorldInverse).applyMatrix4(at.projectionMatrix));function _(A,N,Y,B,V){o.beginPath(),o.moveTo(A,N),o.lineTo(Y,B),o.lineWidth=3.6,o.strokeStyle="#ffffffd9",o.stroke(),o.lineWidth=1.6,o.strokeStyle=V,o.stroke()}function m(A,N,Y){o.beginPath(),o.arc(A,N,3.3,0,7),o.fillStyle=Y,o.fill(),o.lineWidth=1.3,o.strokeStyle="white",o.stroke()}let g=([A,N,Y])=>Math.abs(Y)<=1&&A>=-2&&A<=t+2&&N>=-2&&N<=i+2,v=_h.cache||(_h.cache=new Map);function T(A,N,Y,B,V=0,K=0){const lines=Y.split("|"),reading=lines[0],secondary=lines.slice(1)
+ let ie=Math.max(...lines.map(text=>o.measureText(text).width))/2+6,ne=secondary.length?(r?17:19)+(secondary.length-1)*7:(r?10:12),G=a+":"+y,se=v.get(G),le=A+V,we=N+K,re=(ft,At,ot)=>Math.max(At,Math.min(ot,ft)),Pe=se?le+se[0]*.72:le,ht=se?we+se[1]*.72:we,Le=[Pe],tt=[ht];for(let[ft,At,ot,Yt]of c)Le.push(ft-ot-ie-4,ft+ot+ie+4),tt.push(At-Yt-ne-4,At+Yt+ne+4);let Ye,Oe,Et=1/0;for(let ft of Le)for(let At of tt){let ot=re(ft,ie+2,t-ie-2),Yt=re(At,ne+2,i-ne-2),Pt=(ot-Pe)**2+(Yt-ht)**2;Pt>=Et||c.some(([un,dn,fn,z])=>Math.abs(un-ot)<ie+fn+3&&Math.abs(dn-Yt)<ne+z+3)||(Et=Pt,Ye=ot,Oe=Yt)}Ye===void 0&&(Ye=re(le,ie+2,t-ie-2),Oe=re(we,ne+2,i-ne-2)),v.set(G,[Ye-le,Oe-we]),c.push([Ye,Oe,ie,ne]),(Math.abs(Ye-A)>ie||Math.abs(Oe-N)>ne)&&_(A,N,Ye,Oe,B),l.push(()=>{o.fillStyle=B,o.beginPath(),o.roundRect(Ye-ie,Oe-ne,ie*2,ne*2,5),o.fill(),o.lineWidth=1,o.strokeStyle="white",o.stroke(),o.fillStyle="white",o.fillText(reading,Ye,Oe+(secondary.length?-7-(secondary.length-1)*7:.5));if(secondary.length){
  const font=o.font
  o.font=(r?11:12)+"px system-ui"
- o.fillText(coords,Ye,Oe+8);o.font=font
+ secondary.forEach((text,index)=>o.fillText(text,Ye,Oe+8-(secondary.length-1)*7+index*14));o.font=font
  }})}let y=0;function S(A,N){let Y=A[3],B=N[3],V=0,K=1;for(let ie of["x","y","z"])for(let ne of[-1,1]){let G=Y.w+ne*Y[ie],se=B.w+ne*B[ie];if(G<0&&se<0)return;G<0&&(V=Math.max(V,G/(G-se))),se<0&&(K=Math.min(K,G/(G-se)))}if(!(V>K))return[f(Y.clone().lerp(B,V)),f(Y.clone().lerp(B,K)),V===0,K===1]}function M(A,N,Y,B=0,V=h){y++;let K=S(A,N);if(!K)return;let[[ie,ne],[G,se],le,we]=K,re=Math.hypot(G-ie,se-ne),Pe=(ne-se)/Math.max(18,re),ht=(G-ie)/Math.max(18,re),Le=ie+B*Pe,tt=ne+B*ht,Ye=G+B*Pe,Oe=se+B*ht;_(Le,tt,Ye,Oe,V);for(let[Et,ft,At]of[[Le,tt,le],[Ye,Oe,we]])At&&_(Et-Pe*(B+Math.sign(B||1)*4),ft-ht*(B+Math.sign(B||1)*4),Et+Pe*Math.sign(B||1)*5,ft+ht*Math.sign(B||1)*5,V);re<8&&m((Le+Ye)/2,(tt+Oe)/2,V),T((Le+Ye)/2,(tt+Oe)/2,Y,V,0,-Math.min(20,Math.max(0,o.measureText(Y).width+15-re)))}let x=A=>4155-A/10,w=A=>-be.pathFall*A/6250,D=A=>w(be.flat&&A>4965?4965:A)+be.bed,P=(A,N)=>be.patio-be.cross*A/6250+(3060-N)*be.grade/100,I=A=>p(A,x(A),D(A)),F=(A,N)=>p(A,N,P(A,N)),q=A=>String(Math.round(A*10)/10).replace("-","\u2212"),L=(A,N,Y,B,V)=>{y++,g(A)&&(m(A[0],A[1],Y),T(A[0],A[1],N,Y,B,V))},k=r?13:21;if(measuringSurface()){
  const nx=divisions('aggX'),ny=divisions('aggY')
  const proj=(x,y,z)=>p(x,y,surfaceZ(be,x,y,z))
@@ -4465,10 +4474,10 @@ function sa(){Dr.render(Sh,at),_h()}function _h(){renderAggregate();let n=Se("ov
  for(let j=1;j<nx;j++)line(proj(4890*j/nx,0,'Main'),proj(4890*j/nx,3060,'Main'))
  for(let j=1;j<ny;j++)line(proj(0,3060*j/ny,'Main'),proj(4890,3060*j/ny,'Main'))
  }
- if(spot&&zoneAt(...spot)){const z=zoneAt(...spot);L(proj(...spot,z),tape(readingZ(be,...spot,z))+"|"+coordinates(...spot),d,0,-26)}
+ if(spot&&zoneAt(...spot)){const z=zoneAt(...spot);L(proj(...spot,z),(stakeMode()?"String ":"")+tape(readingZ(be,...spot,z))+(stakeMode()?"|Surface "+tape(surfaceZ(be,...spot,z)):"")+"|"+coordinates(...spot),d,0,-26)}
  if(Se('showValues').checked)for(const [x,y,z,id] of stakeGrid(nx,ny)){
  const height=readingZ(be,x,y,z)
- L(proj(x,y,z),(stakeMode()?id+' · ':'')+tape(height).replace(" mm","")+(Se("gridCoords").checked?"|"+coordinates(x,y):""),height>PR()?d:h,0,Se("gridCoords").checked?24:15)
+ L(proj(x,y,z),(stakeMode()?id+' · String ':'')+tape(height).replace(" mm","")+(stakeMode()?"|Surface "+tape(surfaceZ(be,x,y,z)).replace(" mm",""):"")+(Se("gridCoords").checked?"|"+coordinates(x,y):""),height>PR()?d:h,0,Se("gridCoords").checked?24:15)
  }
  }else if(a==="setout"){let{boards:A,points:N}=(0,Ap.default)(be),Y=Se("pieceId").value,B=Y?A[Y].map((V,K)=>[["TL","TR","BL","BR"][K],Y,...V]):N;for(let[V,K,ie,ne,G]of B){let se=p(ie,ne,G),le={A:[0,20],B:[0,22],C:[-30,32],D:[0,44],J:[0,21],K:[-25,14],U:[0,-22],V:[0,-23],W:[-75,-21],X:[-116,-52],Y:[-58,0],Z:[-58,0],AA:[-55,-14],AB:[0,-36],AC:[0,24],TL:[-36,-25],TR:[36,-25],BL:[-36,25],BR:[36,25]}[V];L(se,V+"  "+tape(G)+(Se("elev").checked?" · A "+ta(G):""),V==="AB"||V==="AC"?d:h,...le)}}else if(a==="timber"){
  const timberBoards=Ap.default(be).boards
@@ -4672,7 +4681,7 @@ function makeReport(type){
  const rows=points.map(([id,j,x,y,z])=>row([id,j,mm(x),mm(y),mm(z),tape(z)])).join('')
  const grid=gridPoints(divisions('aggX'),divisions('aggY')).map(([x,y,z])=>row([z,mm(x),mm(y),...([0,37,60,60+be.base].map(d=>tape(aggZ(be,x,y,z)+60-d)))])).join('')
  const [surface,depth]=visibleSurface(be)
-  const stakes=stakeMode()?'<h3>String-line stake marks · '+lastBlock+' mm block</h3><p>Target: '+surface+'. '+stakeInstruction(surface,depth)+'</p>'+table(['Stake / area','X','Y','Line level','Laser to line'],stakeGrid(divisions('aggX'),divisions('aggY')).map(([x,y,z,id])=>row([id+' · '+z,mm(x),mm(y),mm(readingZ(be,x,y,z)),tape(readingZ(be,x,y,z))])).join('')):''
+  const stakes=stakeMode()?'<h3>String-line stake marks · '+lastBlock+' mm block</h3><p>Target: '+surface+'. '+stakeInstruction(surface,depth)+'</p>'+table(['Stake / area','X','Y','Line level','Laser to string','Laser to surface'],stakeGrid(divisions('aggX'),divisions('aggY')).map(([x,y,z,id])=>row([id+' · '+z,mm(x),mm(y),mm(readingZ(be,x,y,z)),tape(readingZ(be,x,y,z)),tape(surfaceZ(be,x,y,z))])).join('')):''
   return origin+'<h3>Sleeper tops</h3>'+table(header,rows)+'<h3>Surface tape readings</h3><p>Prepared ground is '+(60+be.base)+' mm below finished paving. Check the beam height against A before use.</p>'+table(['Area','X','Y','Paver','Mortar','GAP20','Ground'],grid)+stakes
  })+part(4,()=>'<p>Section along sleeper S · height reference is the concrete at the stairs. Schematic only.</p>'+Se('cutaway').innerHTML+'<p>'+Se('checkBed').innerHTML+'</p>'+Se('summary').innerHTML+'<p>Check the first tread, soil height, roof runoff outlet and support before construction. The section does not verify foundations or structural capacity.</p>')
 }
