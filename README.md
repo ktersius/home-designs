@@ -14,4 +14,4 @@ Use folders as needed for models, drawings, renders, site photos and notes. Keep
 
 ## GitHub Pages
 
-Pushes to main and manual runs on main publish the landing page, selected HTML model and three renders. To promote a new model with matching file names, update VERSION in .github/workflows/pages.yml. Keep the public patio URL unchanged. Review the selected model for embedded survey information before publishing.
+Pushes to main and manual runs on main publish the landing page, the current patio model at `/patio/` and every frozen version at `/patio/vNN/`. The workflow fails if a project's generated `index.html` is out of date or its tests fail; pull requests run the same checks without deploying. `node site/build.mjs` assembles the site locally in `_site/`. Review models for embedded survey information before merging, because every version is public.

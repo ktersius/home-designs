@@ -1,5 +1,5 @@
 const fs=require('fs'), assert=require('node:assert/strict')
-const html=fs.readFileSync('Patio-v22.html','utf8')
+const html=fs.readFileSync('index.html','utf8')
 const el={},labels=[]
 function element(){
  const context=new Proxy({fillText:value=>labels.push(value),measureText:()=>({width:80})},{get:(o,k)=>o[k]||(()=>{})})

@@ -2,11 +2,11 @@
 
 The current V22 draft uses the full main field. See [stair fit](v22-stair-fit.md) before deciding on cuts. The existing sleeper stock table and site assumptions remain provisional. V21 stays on Pages.
 
-From projects/patio-pavers/models run:
+From projects/patio-pavers/versions/v22 run:
 
 ```sh
 node check.cjs 5
-blender -b Patio-Model21.blend --python-exit-code 1 --python sync.py
+blender -b ../v21/Patio-Model21.blend --python-exit-code 1 --python sync.py
 ```
 
 The first command checks the embedded geometry and writes mesh.json. The second regenerates Patio-Model22.blend from the original scene and the verified vertices. Remove the temporary mesh.json afterwards. The Blender import covers paving, bedding, aggregate, sleepers and bed adjustments. Decorative planting and the house remain from V21.

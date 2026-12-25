@@ -1,4 +1,4 @@
-const s=require('fs').readFileSync('Patio-v22.html','utf8'),assert=require('assert/strict')
+const s=require('fs').readFileSync('index.html','utf8'),assert=require('assert/strict')
 function extract(start,end){let a=s.indexOf(start),b=s.indexOf(end,a);assert(a>=0&&b>a);return s.slice(a,b)}
 let beamDown=new Function(extract('function beamDown','let previousBeam')+';return beamDown')()
 assert.equal(beamDown(-290,140),'430');assert.match(beamDown(100,40),/above/)
