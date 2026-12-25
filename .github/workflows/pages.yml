@@ -2,37 +2,42 @@ name: Deploy home designs
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: home-designs-pages
+  group: home-designs-pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Build selected public resources
-        env:
-          VERSION: '23'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: projects/patio-pavers/package-lock.json
+      - name: Check and test the patio model
+        working-directory: projects/patio-pavers
         run: |
-          set -euo pipefail
-          src=projects/patio-pavers
-          mkdir -p _site/patio
-          sed "s/@VERSION@/$VERSION/g" site/index.html > _site/index.html
-          test -s "$src/models/Patio-v$VERSION.html"
-          cp "$src/models/Patio-v$VERSION.html" _site/patio/index.html
-      - uses: actions/upload-pages-artifact@v4
+          npm ci
+          npm run check
+          node --test tests/
+      - name: Build the site
+        run: node site/build.mjs
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
         with:
           path: _site
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-24.04
     permissions:

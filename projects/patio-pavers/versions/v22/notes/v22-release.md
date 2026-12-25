@@ -1,6 +1,6 @@
 # V22.4 verification
 
-Run from projects/patio-pavers/models with Node and Blender 4.3. The geometry test writes a temporary mesh.json for the Blender comparison.
+Run from projects/patio-pavers/versions/v22 with Node and Blender 4.3. The geometry test writes a temporary mesh.json for the Blender comparison.
 
 ```sh
 node check.cjs 5

@@ -1,4 +1,4 @@
-const fs=require('fs'),assert=require('node:assert/strict'),s=fs.readFileSync('Patio-v22.html','utf8')
+const fs=require('fs'),assert=require('node:assert/strict'),s=fs.readFileSync('index.html','utf8')
 for(const m of s.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))new Function(m[1])
 const code=s.slice(s.indexOf('function bH('),s.indexOf('ST.exports={main:bH'))
 const geom=new Function('MT','yT',code+';return bH')((color,polygons)=>({color,polygons}),{fromPoints:x=>x})

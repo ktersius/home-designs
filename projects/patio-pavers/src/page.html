@@ -1,0 +1,408 @@
+<!doctype html>
+<!--
+  Page markup for the patio model. scripts/build.mjs inlines styles.css and the
+  bundled main.js into ../index.html and replaces {{VERSION}} and {{TITLE}}.
+  Elements with an id are looked up from src/ui/*.js through $('id').
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main id="view">
+  <div id="screenTools">
+    <button id="collapse" aria-expanded="true" aria-controls="sidebar">Hide menu</button
+    ><button id="fullScreen" title="Full screen" aria-label="Full screen">
+      <svg
+        aria-hidden="true"
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path id="screenIcon" d="M9 3H3v6M15 3h6v6M3 15v6h6M21 15v6h-6" />
+      </svg>
+    </button>
+  </div>
+  <div id="stage"><canvas id="overlay" hidden></canvas></div>
+  <div id="legend" hidden>Plan dimensions · mm</div>
+  <footer>Drag to rotate · Pinch or scroll to zoom · Two fingers to pan</footer>
+</main>
+<aside id="sidebar">
+  <header>
+    <h1>Patio pavers <small>V{{VERSION}}</small></h1>
+    <div id="tabs">
+      <button id="tabView">View</button><button id="tabMeasure">Measure</button
+      ><button id="tabConfigure">Configure</button>
+    </div>
+    <button id="reports">Construction reports ↗</button>
+  </header>
+  <div id="paneView">
+    <p>
+      <b>8 × 5 main grid · 50 blanks total</b><br />1,285 mm stair garden · 2 × 2 landing<br />Two angled entry cuts ·
+      F1 stays garden
+    </p>
+    <div id="top">
+      <div id="modes"></div>
+      <details id="lens" hidden>
+        <summary>Field of view</summary>
+        <select id="fov" aria-label="Perspective field of view">
+          <option value="24">Narrow 24°</option>
+          <option selected value="38">Normal 38°</option>
+          <option value="55">Wide 55°</option>
+        </select>
+      </details>
+    </div>
+    <nav id="buttons"></nav>
+    <label
+      >Preset<select id="layerPreset">
+        <option value="full">Finished patio</option>
+        <option value="timber">Sleepers only</option>
+        <option value="base">Aggregate preparation</option>
+        <option value="layout">Paving layout</option>
+        <option value="site">Existing site</option>
+        <option value="custom" disabled>Custom</option>
+      </select></label
+    >
+    <div id="layersPanel"></div>
+    <button id="resetCam">Reset camera</button>
+    <p class="caution">
+      Concept only. Entry rises vary. Review the approach and crossfall before construction. Check drainage, house
+      clearances and edge support separately.
+    </p>
+  </div>
+  <div id="paneMeasure" hidden>
+    <div id="tools">
+      <input id="measure" type="checkbox" hidden /><select id="kind" aria-label="Measurement type">
+        <option value="none" selected>None</option>
+        <option value="setout">Sleeper heights</option>
+        <option value="timber">Sleeper IDs</option>
+        <option value="sizes">Dimensions</option>
+        <option value="levels">Path levels</option>
+        <option value="risers">Step heights</option>
+        <option value="aggregate">Surface levels</option>
+        <option value="cuts">Paver cuts</option>
+      </select>
+    </div>
+    <section id="beamPanel" hidden>
+      <button hidden id="setbtn">Show sleeper heights</button>
+      <p><b>Working laser · mm</b></p>
+      <label
+        >Laser position<select id="mount">
+          <option value="sleeper">On sleeper A</option>
+          <option value="ground">On concrete A</option>
+          <option value="manual">Custom height</option>
+        </select></label
+      >
+      <label id="offsetRow">Device offset (mm)<input id="offset" type="number" min="0" step="any" value="40" /></label>
+      <label>Beam above concrete A<input id="beam" type="number" value="140" step="any" readonly /></label>
+      <details>
+        <summary>Calibrate from wall mark</summary>
+        <label>Mark height relative to A<input type="number" id="markZ" /></label
+        ><label>Beam above mark (− below)<input type="number" id="markDelta" /></label
+        ><button id="calibrate">Apply calibration</button>
+      </details>
+      <p id="beamInfo"></p>
+      <div id="setpanel" hidden>
+        <label>Points<select id="pieceId"></select></label>
+        <label>Show elevations from concrete A<input type="checkbox" id="elev" /></label>
+        <p id="readkey"></p>
+        <table style="font-size: 14px">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Joint</th>
+              <th id="elevHead" hidden>From A</th>
+              <th>Tape</th>
+            </tr>
+          </thead>
+          <tbody id="marks"></tbody>
+        </table>
+        <p id="which"></p>
+        <details>
+          <summary>Point locations in mm</summary>
+          <p>X runs right from the left wall. Depth runs from the house towards the path.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>X</th>
+                <th>Depth</th>
+              </tr>
+            </thead>
+            <tbody id="coord"></tbody>
+          </table>
+        </details>
+        <p>
+          Rounded model targets only. Recheck A and the actual path levels before marking timber. If the beam is too
+          low, raise it and remeasure its height above A.
+        </p>
+      </div>
+    </section>
+    <section id="aggPanel" hidden>
+      <div id="stack">
+        <label>Pavers<input id="seePaving" type="checkbox" /></label
+        ><label>Mortar<input id="seeMortar" type="checkbox" /></label
+        ><label>GAP20<input id="seeBase" type="checkbox" /></label>
+      </div>
+      <label
+        >Reading mode<select id="surfaceReading">
+          <option value="surface" selected>Direct surface</option>
+          <option value="stakes">String line / stakes</option>
+        </select></label
+      ><label id="blockRow" hidden
+        >Measuring block (mm)<input id="stakeBlock" type="number" min="0" step="any" value="120" /></label
+      ><b id="aggTitle"></b>
+      <p id="stakeGuide" hidden></p>
+      <p id="aggSpot" aria-live="polite"></p>
+      <label>Divisions across<input id="aggX" type="number" min="1" max="12" value="3" /></label
+      ><label>Divisions out<input id="aggY" type="number" min="1" max="12" value="2" /></label
+      ><label>Show grid<input type="checkbox" id="showGrid" checked /></label
+      ><label>Show readings<input type="checkbox" id="showValues" checked /></label
+      ><label>Grid coordinates<input type="checkbox" id="gridCoords" checked /></label
+      ><button id="aggPrint">Print readings</button>
+      <p>
+        X runs right along the house. Y runs out towards the path. Read down from the beam unless marked ↑ above. Levels
+        are relative to A.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th id="aggAreaHead">Area</th>
+            <th>X</th>
+            <th>Y</th>
+            <th id="aggLevelHead">Level</th>
+            <th id="aggTapeHead">Tape</th>
+            <th id="aggSurfaceTapeHead" hidden>Laser to surface</th>
+          </tr>
+        </thead>
+        <tbody id="aggRows"></tbody>
+      </table>
+    </section>
+    <section id="woodPanel" hidden>
+      <button hidden id="frame">Show sleeper plan</button>
+      <p><b id="usage"></b> of 11</p>
+      <details>
+        <summary>Stock layout · rough blanks in mm</summary>
+        <p>
+          Dark brown lower pieces sit directly under their matching boards. H2 and S2 follow the whole side. T2 sits
+          below the lowered end return. F2 covers the final 610 mm beside the entry. Blanks include trimming allowance.
+          The P2 / P3 joint is 2,980 mm from the left.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Stock</th>
+              <th>Blanks (mm)</th>
+              <th>Left</th>
+            </tr>
+          </thead>
+          <tbody id="stockRows"></tbody>
+        </table>
+        <p>
+          Lengths include 20 mm for trimming, rounded up to 5 mm. Offcuts allow 4 mm per cut. Assumes usable 2,400 × 200
+          × 75 sleepers and 4 mm saw loss per blank. Mark final lengths and end angles on site. Support posts and
+          fixings excluded. The returns require restraint. Structural capacity has not been checked.
+        </p>
+      </details>
+    </section>
+    <section id="pathPanel" hidden>
+      <b>Path levels · mm</b>
+      <p>Elevations from A. Tape to path.</p>
+      <table id="stations"></table>
+      <p>
+        * Garden corners B and C assume a straight fall. Tape readings use the working beam. Values follow the selected
+        model.
+      </p>
+    </section>
+    <div id="summary" hidden></div>
+    <div id="cutPanel" hidden>
+      <details open>
+        <summary>Left entry cuts · mm</summary>
+        <p>
+          Face the path from the house. Keep the full 600 mm width. Measure both sides from the straight house-side
+          edge, then join the marks. Keep the house side.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Position</th>
+              <th>Width</th>
+              <th>Depth L → R</th>
+            </tr>
+          </thead>
+          <tbody id="leftCuts"></tbody>
+        </table>
+        <p>
+          Depths follow the surface. The 10 mm gap to the angled sleeper is included. Check against the installed timber
+          before cutting.
+        </p>
+      </details>
+      <details open>
+        <summary>Right entry cuts · mm</summary>
+        <p>
+          Six 600 × 600 blanks. The piece beside the bed and the corner piece need angled cuts; trim the corner width
+          too. Cut four landing pieces in two matching pairs.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Position</th>
+              <th>Width</th>
+              <th>Depth L → R</th>
+            </tr>
+          </thead>
+          <tbody id="cutdata"></tbody>
+          <tbody>
+            <tr>
+              <td>Inner landing × 2</td>
+              <td>600</td>
+              <td>442.5</td>
+            </tr>
+            <tr>
+              <td>Outer landing × 2</td>
+              <td>580</td>
+              <td>442.5</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Widths follow the paver surface. The 1,285 mm plan span includes the 75 mm outer sleeper. Allow roughly 10 mm
+          between pavers and 10 mm at edges. Verify cuts on site.
+        </p>
+      </details>
+      <p>
+        The stair return T follows the entry level. H and S follow the patio. Heights use the left end of the path as
+        zero.
+      </p>
+    </div>
+  </div>
+  <div id="paneConfigure" hidden>
+    <details>
+      <summary>Patio gradients</summary>
+      <div id="params"></div>
+      <div id="slope"></div>
+    </details>
+    <details>
+      <summary>Construction layers</summary>
+      <p>V{{VERSION}} dimensions · mm</p>
+      <table>
+        <tr>
+          <td>Paver</td>
+          <td>37</td>
+        </tr>
+        <tr>
+          <td>Mortar</td>
+          <td>23</td>
+        </tr>
+        <tr>
+          <th>Above GAP20</th>
+          <th>60</th>
+        </tr>
+        <tr>
+          <td>Joints and perimeter gaps</td>
+          <td>10</td>
+        </tr>
+      </table>
+      <div id="baseInputs"></div>
+      <p id="buildDepth"></p>
+    </details>
+    <details>
+      <summary>Sleepers and gardens</summary>
+      <section id="garden">
+        <b>Stair garden · section along S</b>
+        <div id="cutaway"></div>
+        <div id="bedControls"></div>
+        <p id="checkBed"></p>
+        <details>
+          <summary>How the levels work</summary>
+          <p>
+            The tape rests on concrete beside the step. The earlier beam is approximately +130 mm from A. The first
+            tread and existing soil at the stair end are unmeasured. The drawing uses the concrete level as a local
+            reference. Its symbol is schematic.
+          </p>
+          <p>
+            Soil runs from the downpipe ground level to the selected clearance below concrete, across the full 1,285 mm
+            bed width. Keep water away from stair foundations and provide a separate outlet for roof runoff. Confirm
+            excavation, post support and fixings before building.
+          </p>
+        </details>
+      </section>
+    </details>
+    <details>
+      <summary>Advanced · survey data</summary>
+      <p>
+        Original path survey · 40 mm at A and 330 mm at D. The inferred photo datum is 130 mm. Working laser settings
+        are independent.
+      </p>
+      <label>Edit survey data<input type="checkbox" id="editSurvey" /></label>
+      <details>
+        <summary>Survey background</summary>
+        <p><b>Earlier soil survey</b></p>
+        <p>
+          The same right stake ties the two setups together. The photo beam was approximately 420 − 290 = 130 mm above
+          A. This estimate is 10 mm below the earlier assumption of +140. Confirm before setting heights. Green marks
+          the earlier beam and orange marks ground on the wall.
+        </p>
+      </details>
+      <div id="surveyInputs"></div>
+      <div id="readout"></div>
+      <p id="observed"></p>
+    </details>
+    <details>
+      <summary>Entry profile</summary>
+      <div id="entryProfileControls"></div>
+      <div id="profile"></div>
+      <div id="note"></div>
+    </details>
+    <details>
+      <summary>Excavation &amp; fill · main patio</summary>
+      <p>
+        Use the working laser for the front and centre readings. Rear readings use the photos. Front points are at the
+        ends of the main paving, 3,060 mm from the wall. Use the centre only if measured at the centre. Stripping depth
+        is an optional uniform allowance.
+      </p>
+      <div id="levels"></div>
+      <div id="volumes"></div>
+      <div id="estimate"></div>
+      <p>
+        GAP20 covers the full paved footprints including joints. Volumes are compacted, before waste or loose delivery
+        allowances. Cut and fill cover only the 4.89 × 3.06 m main patio, using four corners and an optional centre
+        correction. Stripping is separate. Fill sits below the base. Entry earthworks, beds, footings and existing paths
+        are excluded.
+      </p>
+    </details>
+  </div>
+  <details>
+    <summary>Site checks</summary>
+    <p>
+      Verify drainage, step heights and ground levels on site. The path assumes a straight fall. Foundations and fixings
+      are excluded.
+    </p>
+  </details>
+  <button id="reset">Reset design</button>
+  <p>Restores design defaults. Keeps survey readings, camera and layers.</p>
+</aside>
+<dialog id="reportDialog" aria-label="Construction reports">
+  <div id="reportTools">
+    <select id="reportType" aria-label="Report">
+      <option value="all">All reports</option>
+      <option value="0">Sleeper cuts</option>
+      <option value="1">Paver cuts</option>
+      <option value="2">Excavation and fill</option>
+      <option value="3">Measurements</option>
+      <option value="4">Stair garden</option></select
+    ><button id="printReport">Print / PDF</button><button id="closeReport">Close</button>
+  </div>
+  <article id="reportBody"></article>
+</dialog>
+<script src="./main.js"></script>
+</body>
+</html>
