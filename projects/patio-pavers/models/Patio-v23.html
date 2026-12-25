@@ -4579,7 +4579,7 @@ function cutPlan(boards){
  const cuts=Object.entries(boards).map(([id,p])=>{
  const long=sleeperLength(p)
  const projected=id.startsWith("P")?75*0.1:0
- return {id,mm:5*Math.ceil((long+projected+20)/5)}
+ return {id,mm:5*Math.ceil((long+projected+plumbAllowance(p)+20)/5)}
  }).sort((a,b)=>b.mm-a.mm)
  const bins=[]
  for(const cut of cuts){
@@ -4592,6 +4592,13 @@ function cutPlan(boards){
 function sleeperLength(p){
  const len=(i,j)=>Math.hypot(...p[i].map((x,k)=>x-p[j][k]))
  return Math.max(len(0,1),len(2,3),len(0,2),len(1,3))
+}
+function plumbAllowance(p){
+ // Plumb end cuts on a board that falls along its length offset the top and bottom edges by 200 × tan(slope).
+ const len=(i,j)=>Math.hypot(...p[i].map((x,k)=>x-p[j][k]))
+ const [i,j]=[[0,1],[2,3],[0,2],[1,3]].reduce((a,b)=>len(...b)>len(...a)?b:a)
+ const run=Math.hypot(p[i][0]-p[j][0],p[i][1]-p[j][1])
+ return 200*Math.abs(p[i][2]-p[j][2])/run
 }
 function showStock(){
  const rows=cutPlan(Ap.default(be).boards)
@@ -4658,7 +4665,7 @@ function sleeperLayout(boards){
  else out+=t(400,69,'UNCUT   ·   2,400',18,gray,700,'middle')
  out+='<rect x="40" y="42" width="720" height="42" stroke="'+ink+'" stroke-width="1.5" fill="none"/>'+t(40,124,'0',13,gray,600)+t(760,124,'2,400',13,gray,600,'end')+'</g>'
  }
- out+=line(40,985,760,985,ink,2)+t(40,1011,'Mark first, then cut to the right of each red line.',17,ink,700)+t(40,1036,'Marks include 4 mm per previous saw cut. Check blade width and usable board length.',14)+t(40,1059,'Blanks include 20 mm trim allowance, rounded up to 5 mm. Fit final angles on site.',14)+t(40,1081,'Use the written dimensions. Do not measure from the printout.',13,gray)+'</svg>'
+ out+=line(40,985,760,985,ink,2)+t(40,1011,'Mark first, then cut to the right of each red line.',17,ink,700)+t(40,1036,'Marks include 4 mm per previous saw cut. Check blade width and usable board length.',14)+t(40,1059,'Blanks include plumb end cuts and 20 mm trim, rounded up to 5 mm. Fit final angles on site.',14)+t(40,1081,'Use the written dimensions. Do not measure from the printout.',13,gray)+'</svg>'
  }
  return out
 }
