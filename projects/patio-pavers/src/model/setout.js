@@ -1,6 +1,7 @@
 // Sleeper corners and the named set-out points used by the Sleeper heights panel and reports.
 import { buildModel } from './geometry.js'
 import { patioLevel, LANDING } from './site.js'
+import { pathSleepers } from './path.js'
 
 // Top-face corners of every sleeper in plan coordinates: { S: [TL, TR, BL, BR], ... }, each [x, y, z].
 // TL / TR are the house-side corners (smaller y), left to right; BL / BR the path-side corners.
@@ -18,13 +19,13 @@ export function sleeperBoards(p) {
 export const CORNER_NAMES = ['TL', 'TR', 'BL', 'BR']
 
 // [id, description, board, corner index]. Corner index follows CORNER_NAMES.
+// The path joints J1, J2 ... are added from path.js, in order along the path between A and D.
 const POINTS = [
   ['A', 'P1 · left end', 'P1', 2],
-  ['B', 'P1 / P2 / L', 'L', 2],
-  ['J', 'P2 / P3', 'P2', 3],
-  ['C', 'P3 / P4 / R', 'R', 3],
-  ['D', 'P4 · right end', 'P4', 3],
-  ['K', 'P4 / E', 'E', 3],
+  ['B', 'L at path', 'L', 2],
+  ['C', 'R at path', 'R', 3],
+  ['D', 'Path · right end', null, 3],
+  ['K', 'Path / E', 'E', 3],
   ['U', 'L / G', 'L', 0],
   ['V', 'G / F', 'G', 1],
   ['W', 'F / R', 'R', 1],
@@ -39,12 +40,16 @@ const POINTS = [
 // { boards, points: [[id, description, x, y, z], ...] }
 export function setout(p) {
   const boards = sleeperBoards(p)
-  const points = POINTS.map(([id, description, board, corner]) => [
+  const runs = pathSleepers(p)
+  // Path-side top corner at the right end of each path piece but the last.
+  const joints = runs.slice(0, -1).map((run, i) => ['J' + (i + 1), run.id + ' / ' + runs[i + 1].id, run.id, 3])
+  const list = [...POINTS.slice(0, 2), ...joints, ...POINTS.slice(2)]
+  const points = list.map(([id, description, board, corner]) => [
     id,
     description,
     ...(id === 'AC'
       ? [LANDING.left, LANDING.top, patioLevel(p, LANDING.left, LANDING.top)]
-      : boards[board][corner]),
+      : boards[board ?? runs.at(-1).id][corner]),
   ])
   return { boards, points }
 }

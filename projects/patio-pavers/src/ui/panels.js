@@ -4,7 +4,7 @@ import { CROSS_SCALE } from '../model/params.js'
 import { setout, CORNER_NAMES } from '../model/setout.js'
 import { MAIN, WIDTH, STOCK_BOARDS, ABOVE_BASE } from '../model/site.js'
 import { areaSummary, rearGround, earthTotals } from '../calc/earthworks.js'
-import { cutPlan } from '../calc/timber.js'
+import { cutPlan, cutList } from '../calc/timber.js'
 import { leftCuts, landingCuts } from '../calc/cuts.js'
 import { beamDown, tape, signed } from '../calc/format.js'
 
@@ -107,9 +107,10 @@ ${bar(top, far, 0, '#087a71')}${p.extra ? bar(top, far, 200, '#78442d') : ''}
 
 // Measure → Sleeper IDs: stock usage and blanks per board.
 export function updateStock() {
-  const rows = cutPlan(setout(state.params).boards)
+  const rows = cutPlan(cutList(state.params))
   $('usage').textContent = rows.some(r => r.left < 0) ? 'Oversize blank — review lengths' : rows.length + ' sleepers · ' + (STOCK_BOARDS - rows.length) + ' spare'
-  $('stockRows').innerHTML = rows.map((board, i) => '<tr><td>' + (i + 1) + '</td><td>' + board.cuts.map(c => c.id + ' ' + c.mm).join(' + ') + '</td><td>' + board.left + '</td></tr>').join('')
+  const blank = c => c.whole ? c.id + ' ' + c.note : c.id + ' ' + c.mm
+  $('stockRows').innerHTML = rows.map((board, i) => '<tr><td>' + (i + 1) + '</td><td>' + board.cuts.map(blank).join(' + ') + '</td><td>' + board.left + '</td></tr>').join('')
 }
 
 // Measure → Paver cuts tables.
@@ -127,7 +128,7 @@ export function updateStepSummary() {
   const range = (a, b) => Math.min(a, b).toFixed(1) + '–' + Math.max(a, b).toFixed(1)
   const edges = [['Side riser', rise(4965, 3135), rise(4965, 2230)], ['T to entry paving', 0, 0]]
   const highest = Math.max(...edges.flatMap(edge => edge.slice(1)))
-  $('summary').innerHTML = '<p><b>' + (p.extra ? '16 pieces · 4 doubled runs' : '12 sleeper pieces · all single') + '</b></p><table><tr><th>Step edge</th><th>Drop (mm)</th></tr>'
+  $('summary').innerHTML = '<p><b>' + (Object.keys(setout(p).boards).length + ' sleeper pieces · ' + (p.extra ? '4 doubled runs' : 'all single')) + '</b></p><table><tr><th>Step edge</th><th>Drop (mm)</th></tr>'
     + edges.map(([name, a, b]) => '<tr><td>' + name + '</td><td>' + range(a, b) + '</td></tr>').join('')
     + '</table><p>Across the entry risers, a single sleeper ' + (highest > 200 ? 'falls short by ' + (highest - 200).toFixed(1) + ' mm' : 'extends ' + (200 - highest).toFixed(1) + ' mm below the lower surface')
     + '. This is geometric overlap only. ' + (p.base + 60) + ' mm paving build-up.</p>'

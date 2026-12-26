@@ -3,7 +3,7 @@ import { $, state, beamHeight } from './state.js'
 import { VERSION } from '../version.js'
 import { setout } from '../model/setout.js'
 import { STOCK_BOARDS, STOCK_LENGTH, ABOVE_BASE } from '../model/site.js'
-import { cutPlan, SAW_KERF } from '../calc/timber.js'
+import { cutPlan, cutList, SAW_KERF } from '../calc/timber.js'
 import { gridPoints, stakeGrid, visibleSurface, baseTop, surfaceLevel, stakeInstruction } from '../calc/surfaces.js'
 import { tape, tenth } from '../calc/format.js'
 import { isStakeMode, divisions, readingLevel } from './surface-panel.js'
@@ -11,8 +11,8 @@ import { isStakeMode, divisions, readingLevel } from './surface-panel.js'
 const TITLES = ['Sleeper cutting list', 'Paver cutting list', 'Excavation and fill', 'Measurement schedule', 'Stair garden section']
 
 // SVG cutting sheets: six stock boards per A4 page, blanks drawn to scale from the left end.
-function sleeperLayout(boards) {
-  const plan = cutPlan(boards), n = Math.max(STOCK_BOARDS, plan.length), pages = Math.ceil(n / 6)
+function sleeperLayout(p) {
+  const plan = cutPlan(cutList(p)), n = Math.max(STOCK_BOARDS, plan.length), pages = Math.ceil(n / 6)
   if (plan.some(b => b.left < 0)) return '<p>Oversize blank. Review stock lengths before cutting.</p>'
   const ink = '#153e3c', red = '#ac391b', gray = '#4d6361'
   const text = (x, y, v, size = 15, color = ink, weight = 500, anchor = 'start') => '<text x="' + x + '" y="' + y + '" font-size="' + size + '" font-weight="' + weight + '" fill="' + color + '" text-anchor="' + anchor + '">' + v + '</text>'
@@ -29,6 +29,12 @@ function sleeperLayout(boards) {
     for (let i = page * 6; i < Math.min(n, page * 6 + 6); i++) {
       const { cuts, left } = plan[i] || { cuts: [], left: STOCK_LENGTH }
       const y = 164 + (i % 6) * 136
+      if (cuts[0]?.whole) {
+        out += '<g class="stockCard" transform="translate(0 ' + y + ')">' + line(40, 0, 760, 0, '#c4d0cd') + text(40, 24, 'SLEEPER  ' + String(i + 1).padStart(2, '0'), 15, ink, 700)
+          + '<rect class="blank" x="40" y="42" width="720" height="42" fill="#b8ded3"/>' + text(400, 69, cuts[0].id + '   ·   WHOLE   ·   2,400', 20, ink, 700, 'middle')
+          + '<rect x="40" y="42" width="720" height="42" stroke="' + ink + '" stroke-width="1.5" fill="none"/>' + text(400, 112, cuts[0].note, 14, gray, 600, 'middle') + '</g>'
+        continue
+      }
       out += '<g class="stockCard" transform="translate(0 ' + y + ')">' + line(40, 0, 760, 0, '#c4d0cd') + text(40, 24, 'SLEEPER  ' + String(i + 1).padStart(2, '0'), 15, ink, 700) + text(400, 124, cuts.length ? 'Offcut   ' + left + ' mm' : 'Spare · leave intact', 14, gray, 600, 'middle')
       let pos = 0
       for (const [j, { id, mm }] of cuts.entries()) {
@@ -66,7 +72,7 @@ export function makeReport(type) {
     if (type !== 'all' && type !== String(index)) return ''
     return '<section><small>PATIO V' + VERSION + ' &nbsp; / &nbsp; ' + (index + 1) + ' OF 5</small><h2>' + TITLES[index] + '</h2>' + content() + '</section>'
   }
-  return part(0, () => sleeperLayout(boards))
+  return part(0, () => sleeperLayout(p))
     + part(1, () => '<p>600 × 600 mm blanks · 10 mm joints and perimeter gaps. 42 whole + 8 cut = 50 blanks, allowing one blank per cut piece. A supply of 55 leaves five spare. Keep 40 whole pavers in the main field and two whole pavers at the left entry.</p>'
       + '<h3>Left entry</h3>' + table(['Position', 'Width', 'Depth L → R'], $('leftCuts').innerHTML)
       + '<h3>Right entry</h3>' + table(['Position', 'Width', 'Depth L → R'], $('cutdata').innerHTML + row(['Inner landing × 2', 600, 442.5]) + row(['Outer landing × 2', 580, 442.5]))

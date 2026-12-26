@@ -65,16 +65,18 @@ test('surface levels and string-line stakes', () => {
 
 test('sleeper stock, reports and reset', () => {
   const { el } = load(file)
-  assert.equal(el.usage.textContent, '11 sleepers · 0 spare')
+  assert.equal(el.usage.textContent, '10 sleepers · 1 spare')
   assert.match(el.stockRows.innerHTML, /R 535/)
+  assert.match(el.stockRows.innerHTML, /P1 whole · recut left end plumb at x 0/)
   el.reportDialog.showModal = () => { el.reportDialog.open = true }
   el.reportType.value = 'all'; el.reports.onclick()
   assert.equal((el.reportBody.innerHTML.match(/<section>/g) || []).length, 5)
+  assert.match(el.reportBody.innerHTML, /P3   ·   WHOLE/)
   assert.match(el.reportBody.innerHTML, /PATIO V\d+ &nbsp; \/ &nbsp; 1 OF 5/)
   el.extra.checked = false; el.extra.onchange()
-  assert.match(el.summary.innerHTML, /12 sleeper pieces/)
+  assert.match(el.summary.innerHTML, /11 sleeper pieces/)
   el.reset.onclick()
-  assert.match(el.summary.innerHTML, /16 pieces/)
+  assert.match(el.summary.innerHTML, /15 sleeper pieces/)
 })
 
 test('workspace is saved on pagehide and restored on load', () => {

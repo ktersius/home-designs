@@ -7,6 +7,7 @@ import {
   toWorld, pathEdge, innerPathEdge, pathLevel, edgingLevel, entryLevel, patioLevel, leftEntryLevel, sideSleeperLevel,
   landingHalfWidth,
 } from './site.js'
+import { pathSleepers, pathCorners } from './path.js'
 
 const COLORS = {
   paver: [0.62, 0.69, 0.73],
@@ -49,8 +50,10 @@ export function buildModel(p) {
     const top = asFunction(yTop), bottom = asFunction(yBottom), z = asFunction(level)
     const corners = [[x0, top(x0)], [x0, bottom(x0)], [x1, bottom(x1)], [x1, top(x1)]].map(([x, y]) => toWorld(x, y, z(x, y)))
     corners.push(...corners.map(([x, y, h]) => [x, y, h - thickness]))
-    solids.push(solid(kind, color, PRISM_FACES.map(face => face.map(i => corners[i])), id))
+    block(kind, corners, color, id)
   }
+  // Any eight corners in prism order, in world coordinates.
+  const block = (kind, corners, color, id) => solids.push(solid(kind, color, PRISM_FACES.map(face => face.map(i => corners[i])), id))
 
   // One paver with its mortar bed and GAP20 base below. `level` is the finished paving level.
   function paver(x0, x1, yTop, yBottom, level, color = COLORS.paver) {
@@ -67,7 +70,6 @@ export function buildModel(p) {
 
   const patio = (x, y) => patioLevel(p, x, y)
   const entry = x => entryLevel(p, x)
-  const edging = x => edgingLevel(p, x)
 
   // Existing site: path concrete (with its base), rear wall and left wall.
   if (p.concrete !== false) prism('site', 0, WIDTH, pathEdge, x => pathEdge(x) + 850, x => pathLevel(p, x) - 104, 890, COLORS.concreteBase)
@@ -99,7 +101,7 @@ export function buildModel(p) {
   }
   for (const column of LANDING_COLUMNS) paver(...span(column), 3145, pathGap, entry, COLORS.entryPaver)
 
-  // Sleepers. S runs beside the stair garden, F and G along the patio front, P1-P4 along the path,
+  // Sleepers. S runs beside the stair garden, F and G along the patio front, P1-P3 along the path,
   // L and R down the sides of the entries, E at the far right, H at the house end of S and T across the stair end.
   // With p.extra a second course (S2, F2, H2, T2) sits directly below.
   sleeper('S', 4890, 4965, 750, MAIN.depth, patio, runColor)
@@ -109,10 +111,8 @@ export function buildModel(p) {
     sleeper('F2', 4355, 4965, MAIN.depth, TIMBER_ROW, lowered(patio), COLORS.lowerCourse)
   }
   sleeper('E', LANDING.right, WIDTH, LANDING.top, innerPathEdge, entry)
-  const pathJoints = [0, LEFT_ENTRY.right, 2980, LANDING.left, WIDTH]
-  for (let i = 1; i < pathJoints.length; i++) {
-    sleeper('P' + i, pathJoints[i - 1], pathJoints[i], innerPathEdge, pathEdge, pathJoints[i - 1] === LANDING.left ? entry : edging)
-  }
+  // Path sleepers: whole boards where the run allows, with square joints between them; see path.js.
+  if (p.only || p.wood) for (const run of pathSleepers(p)) block('timber', pathCorners(p, run).map(c => toWorld(...c)), COLORS.timber, run.id)
   sleeper('G', LEFT_ENTRY.right, 3265, MAIN.depth, TIMBER_ROW, patio)
   const side = (x, y) => sideSleeperLevel(p, x, y)
   sleeper('L', LEFT_ENTRY.right, LEFT_ENTRY.right + SLEEPER_WIDTH, TIMBER_ROW, innerPathEdge, side)
