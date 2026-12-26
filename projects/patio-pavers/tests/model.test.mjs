@@ -7,7 +7,8 @@ import { setout } from '../src/model/setout.js'
 import { patioLevel, leftEntryLevel, entryLevel, landingHalfWidth } from '../src/model/site.js'
 import { gridPoints, zoneAt, surfaceLevel, hitSurface, stakeGrid, stakeInstruction, finishedLevel } from '../src/calc/surfaces.js'
 import { areaSummary, rearGround, earthTotals } from '../src/calc/earthworks.js'
-import { cutPlan, blankLength } from '../src/calc/timber.js'
+import { cutPlan, cutList, blankLength } from '../src/calc/timber.js'
+import { pathSleepers, pathExtent } from '../src/model/path.js'
 import { leftCuts, landingCuts } from '../src/calc/cuts.js'
 import { beamDown, tape } from '../src/calc/format.js'
 
@@ -45,9 +46,10 @@ test('paver layout: 40 main, 4 left entry, 6 landing; 10 mm joints', () => {
   close(2 * half * Math.hypot(1, p.pathFall / 6250), 580, 1e-9)
 })
 
-test('timbers: 16 pieces with ids, 12 without the second course', () => {
-  assert.deepEqual(Object.keys(setout(p).boards), ['S', 'F', 'S2', 'F2', 'E', 'P1', 'P2', 'P3', 'P4', 'G', 'L', 'R', 'H', 'H2', 'T', 'T2'])
-  assert.equal(Object.keys(setout({ ...p, extra: false }).boards).length, 12)
+test('timbers: 15 pieces with ids, 11 without the second course', () => {
+  assert.deepEqual(Object.keys(setout(p).boards), ['S', 'F', 'S2', 'F2', 'E', 'P1', 'P2', 'P3', 'G', 'L', 'R', 'H', 'H2', 'T', 'T2'])
+  assert.equal(Object.keys(setout({ ...p, extra: false }).boards).length, 11)
+  assert.equal(Object.keys(setout({ ...p, flat: true }).boards).length, 16)
 })
 
 test('set-out tapes from a 140 mm beam', () => {
@@ -105,15 +107,30 @@ test('paver cut depths', () => {
   assert.deepEqual(landingCuts(p).map(c => [c.width, round1(c.depth0), round1(c.depth1)]), [[600, 427, 367.1], [580, 366, 308.1]])
 })
 
+test('path: whole boards at both ends, P2 cut to suit between them', () => {
+  // Centreline length per mm of x: √(1 + 0.1² + (290 / 6250)²) = 1.006058; whole path 6,287.9.
+  const [p1, p2, p3] = pathSleepers(p)
+  // P1: centreline 2,371.9 × 1.006058 = 2,386.3, + 3.7 skew at the plumb wall end = 2,390.
+  close(p1.x1, 2371.9)
+  close(pathExtent(p, p1), 2390, 1e-6)
+  // P3: centreline 2,362.7 × 1.006058 = 2,377.0, + 3.7 skew at the plumb end + 9.2 for the square end's foot.
+  close(p3.x0, 3887.3)
+  close(pathExtent(p, p3), 2390, 1e-6)
+  close(pathExtent(p, p2), 1524.6) // square both ends: 1,515.4 × 1.006058
+  assert.deepEqual(pathSleepers({ ...p, flat: true }).map(r => r.x1), [1230, 2980, 4965, 6250])
+})
+
 test('sleeper blanks include plumb end cuts and fit 11 boards', () => {
   const boards = setout(p).boards
   assert.equal(blankLength('R', boards.R), 535) // R falls 22% along its length
   assert.equal(blankLength('S', boards.S), 2335)
-  for (const extra of [true, false]) {
-    const timber = setout({ ...p, extra }).boards
-    const bins = cutPlan(timber)
-    assert.deepEqual(bins.flatMap(b => b.cuts.map(c => c.id)).sort(), Object.keys(timber).sort())
-    assert(bins.length <= 11 && bins.every(b => b.left >= 0 && b.left + b.cuts.reduce((a, c) => a + c.mm + 4, 0) === 2400))
+  const cuts = Object.fromEntries(cutList(p).map(c => [c.id, c]))
+  assert.equal(cuts.P2.mm, 1545)
+  assert(cuts.P1.whole && cuts.P3.whole)
+  for (const q of [p, { ...p, extra: false }, { ...p, flat: true }]) {
+    const list = cutList(q), bins = cutPlan(list)
+    assert.deepEqual(bins.flatMap(b => b.cuts.map(c => c.id)).sort(), list.map(c => c.id).sort())
+    assert(bins.length <= 11 && bins.every(b => b.cuts[0].whole ? b.left === 0 && b.cuts.length === 1 : b.left >= 0 && b.left + b.cuts.reduce((a, c) => a + c.mm + 4, 0) === 2400))
   }
-  assert.equal(cutPlan(boards).length, 11)
+  assert.equal(cutPlan(cutList(p)).length, 10) // one spare
 })

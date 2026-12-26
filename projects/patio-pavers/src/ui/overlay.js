@@ -3,6 +3,7 @@ import { Vector4 } from 'three'
 import { $, state, beamHeight } from './state.js'
 import { view, viewport } from './viewer.js'
 import { setout, CORNER_NAMES } from '../model/setout.js'
+import { pathSleepers } from '../model/path.js'
 import { pathEdge, pathLevel, pathTimberLevel, patioLevel, sideSleeperLevel, LANDING_COLUMNS, landingHalfWidth } from '../model/site.js'
 import { zones, zoneAt, surfaceLevel, visibleSurface, stakeGrid } from '../calc/surfaces.js'
 import { sleeperLength } from '../calc/timber.js'
@@ -18,7 +19,7 @@ export const clearLabelCache = () => labelCache.clear()
 
 // Readable position for each set-out point label: [dx, dy] in px.
 const SETOUT_OFFSETS = {
-  A: [0, 20], B: [0, 22], C: [-30, 32], D: [0, 44], J: [0, 21], K: [-25, 14], U: [0, -22], V: [0, -23], W: [-75, -21],
+  A: [0, 20], B: [0, 22], C: [-30, 32], D: [0, 44], J1: [0, 21], J2: [0, 21], J3: [0, 21], K: [-25, 14], U: [0, -22], V: [0, -23], W: [-75, -21],
   X: [-116, -52], Y: [-58, 0], Z: [-58, 0], AA: [-55, -14], AB: [0, -36], AC: [0, 24],
   TL: [-36, -25], TR: [36, -25], BL: [-36, 25], BR: [36, 25],
 }
@@ -245,7 +246,7 @@ export function drawOverlay() {
       const z = ['E', 'T'].includes(id) ? pathTimber(x) : ['R', 'L'].includes(id) ? sideSleeperLevel(p, x, y) : patio(x, y)
       marker(project(x, y, z), label(id), 'FS'.includes(id) ? GREEN : 'RT'.includes(id) ? BROWN : BLUE, 0, 0)
     }
-    for (const [i, x] of [615, 2105, 3972.5, 5607.5].entries()) marker(project(x, pathEdge(x) - 38, pathTimber(x)), dimensionText('P' + (i + 1)), BLUE, 0, 15)
+    for (const { id, x0, x1 } of pathSleepers(p)) { const x = (x0 + x1) / 2; marker(project(x, pathEdge(x) - 38, pathTimber(x)), dimensionText(id), BLUE, 0, 15) }
   } else if (mode === 'sizes') {
     dimension(project(0, 0, 650), project(6250, 0, 650), '6,250', -gap)
     for (const [a, b, text] of [[4965, 6250, '1,285'], [1230, 4965, '3,735'], [0, 1230, '1,230']]) dimension(onPathEdge(a), onPathEdge(b), text, gap, GREEN)
