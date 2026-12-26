@@ -73,9 +73,9 @@ export function makeReport(type) {
     return '<section><small>PATIO V' + VERSION + ' &nbsp; / &nbsp; ' + (index + 1) + ' OF 5</small><h2>' + TITLES[index] + '</h2>' + content() + '</section>'
   }
   return part(0, () => sleeperLayout(p))
-    + part(1, () => '<p>600 × 600 mm blanks · 10 mm joints and perimeter gaps. 42 whole + 8 cut = 50 blanks, allowing one blank per cut piece. A supply of 55 leaves five spare. Keep 40 whole pavers in the main field and two whole pavers at the left entry.</p>'
+    + part(1, () => '<p>600 × 600 mm blanks · 10 mm joints and perimeter gaps. 44 whole + 6 cut = 50 blanks, allowing one blank per cut piece. A supply of 55 leaves five spare. Keep 40 whole pavers in the main field, two at the left entry and two in the inner landing column.</p>'
       + '<h3>Left entry</h3>' + table(['Position', 'Width', 'Depth L → R'], $('leftCuts').innerHTML)
-      + '<h3>Right entry</h3>' + table(['Position', 'Width', 'Depth L → R'], $('cutdata').innerHTML + row(['Inner landing × 2', 600, 442.5]) + row(['Outer landing × 2', 580, 442.5]))
+      + '<h3>Right entry</h3>' + table(['Position', 'Width', 'Depth L → R'], $('cutdata').innerHTML + row(['Inner landing × 2', 600, 'whole']) + row(['Outer landing × 2', 580, 600]))
       + '<p>Face the path from the house. Measure depths along both sides from the straight house-side edge. Join the marks and retain the house side. Verify against the fitted sleepers before cutting.</p>')
     + part(2, () => $('volumes').innerHTML + '<h3>Main patio earthworks</h3>' + ($('estimate').innerHTML || $('estimate').textContent)
       + table(['Front left', 'Front right', 'Centre', 'Strip depth'], row(state.levelInputs.map(input => input.value === '' ? '—' : tenth(+input.value))))

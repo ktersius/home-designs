@@ -4,7 +4,7 @@ import { $, state, beamHeight } from './state.js'
 import { view, viewport } from './viewer.js'
 import { setout, CORNER_NAMES } from '../model/setout.js'
 import { pathSleepers } from '../model/path.js'
-import { pathEdge, pathLevel, pathTimberLevel, patioLevel, sideSleeperLevel, LANDING_COLUMNS, landingHalfWidth } from '../model/site.js'
+import { LANDING, pathEdge, pathLevel, pathTimberLevel, patioLevel, sideSleeperLevel, LANDING_COLUMNS, landingHalfWidth } from '../model/site.js'
 import { zones, zoneAt, surfaceLevel, visibleSurface, stakeGrid } from '../calc/surfaces.js'
 import { sleeperLength } from '../calc/timber.js'
 import { leftCuts, landingCutDepth } from '../calc/cuts.js'
@@ -254,7 +254,7 @@ export function drawOverlay() {
     dimension(onPatio(6250, 0), onPathEdge(6250), '3,530', -gap)
     dimension(onPatio(0, 1530), onPatio(4890, 1530), '4,890')
     dimension(onPatio(1790, 0), onPatio(1790, 3060), '3,060')
-    dimension(onPatio(4890, 0), onPatio(4890, 2230), '2,230', gap)
+    dimension(onPatio(4890, 0), onPatio(4890, LANDING.top), LANDING.top.toLocaleString('en-NZ'), gap)
     // Sleeper spans in plan, without grade or cutting allowances.
     const { H, G, F, S, E } = setout(p).boards
     const span = (start, end, axis, offset) => dimension(project(...start), project(...end), Math.round(Math.abs(end[axis] - start[axis])).toLocaleString('en-NZ'), offset, GREEN)
@@ -268,7 +268,7 @@ export function drawOverlay() {
       marker(onPathEdge(x), signedTenth(pathTimber(x)), BROWN, 0, -24)
     }
   } else if (mode === 'risers') {
-    for (const [x, y] of [[4965, 3135], [4965, 2230]]) {
+    for (const [x, y] of [[4965, 3135], [4965, LANDING.top]]) {
       const upper = onPatio(x, y), lower = project(x, y, pathTimber(x)), clipped = clip(upper, lower)
       if (clipped) strokeLine(...clipped[0].slice(0, 2), ...clipped[1].slice(0, 2), BROWN)
       marker(clipped ? clipped[0] : upper, signedTenth(patio(x, y) - pathTimber(x)), BROWN, 0, -22)
@@ -284,11 +284,12 @@ export function drawOverlay() {
     const onEntry = (x, y) => project(x, y, pathTimber(x))
     const half = landingHalfWidth(p)
     const [inner, outer] = LANDING_COLUMNS.map(c => [c.centre - c.half(half), c.centre + c.half(half)])
-    for (const [i, [x0, x1]] of [inner, outer].entries()) dimension(onEntry(x0, 3145), onEntry(x1, 3145), i ? '580' : '600', -gap)
-    dimension(onEntry(inner[0], 2240), onEntry(inner[1], 2240), '600', -gap)
-    dimension(onEntry(outer[0], 2240), onEntry(outer[1], 2240), '580', -gap)
-    for (const y of [2240, 2692.5]) dimension(onEntry(outer[1], y), onEntry(outer[1], y + 442.5), '442.5', -gap)
-    for (const x of [inner[0], inner[1], outer[1]]) dimension(onEntry(x, 3145), onEntry(x, 3145 + landingCutDepth(x)), signedTenth(landingCutDepth(x)), x < 5000 ? gap : -gap)
+    const first = LANDING.top + 10, cutRow = LANDING.joint + 10
+    for (const [i, [x0, x1]] of [inner, outer].entries()) dimension(onEntry(x0, cutRow), onEntry(x1, cutRow), i ? '580' : '600', -gap)
+    dimension(onEntry(inner[0], first), onEntry(inner[1], first), '600', -gap)
+    dimension(onEntry(outer[0], first), onEntry(outer[1], first), '580', -gap)
+    for (const y of [first, first + 610]) dimension(onEntry(outer[1], y), onEntry(outer[1], y + 600), '600', -gap)
+    for (const x of [inner[0], inner[1], outer[1]]) dimension(onEntry(x, cutRow), onEntry(x, cutRow + landingCutDepth(x)), signedTenth(landingCutDepth(x)), x < 5000 ? gap : -gap)
     dimension(onPathEdge(4965), onPathEdge(6250), '1,285', gap, GREEN)
   }
   drawLater.forEach(draw => draw())
