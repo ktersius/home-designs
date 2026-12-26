@@ -65,14 +65,19 @@ export function stakeGrid(nx, ny) {
   })
 }
 
-// Instructions for string-line stakes: the string is `block` mm above the visible surface.
-export function stakeInstruction(surface, depth, block) {
-  const relation = block - depth
+// String-line height at a stake: a fixed `offset` mm above finished paving, whatever layers are shown,
+// so the laser-to-string reading only changes with the beam, the design or the offset.
+export const stringLevel = (p, x, y, zone, offset) => finishedLevel(p, x, y, zone) + offset
+
+// Instructions for string-line stakes. `depth` is the visible surface's depth below finished paving.
+export function stakeInstruction(surface, depth, offset) {
+  const gap = offset + depth
   return 'Measure down vertically from the laser to the reading labelled String, and attach the string to that mark. '
-    + 'The separate Surface reading is the laser-to-target-surface distance. '
-    + 'Hold the ' + block + ' mm block vertically below the string to check ' + surface.toLowerCase() + '. '
-    + (relation === 0 ? 'String line equals finished paving.' : 'String line is ' + Math.abs(relation) + ' mm ' + (relation > 0 ? 'above' : 'below') + ' finished paving.')
-    + ' Keep each string within its own surface area; do not bridge changes of slope or steps. '
+    + (offset === 0 ? 'The string is at finished paving' : 'The string is ' + offset + ' mm above finished paving')
+    + ' and stays there when layers are switched on or off. '
+    + (gap === 0 ? surface + ' is at the string. ' : surface + ' is ' + gap + ' mm below the string: check it with a ' + gap + ' mm block or tape. ')
+    + 'The separate Surface reading measures from the laser to ' + surface.toLowerCase() + '. '
+    + 'Keep each string within its own surface area; do not bridge changes of slope or steps. '
     + '↑ means the mark is above the laser: raise and recalibrate the beam.'
 }
 

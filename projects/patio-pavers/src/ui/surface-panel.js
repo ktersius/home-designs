@@ -3,7 +3,7 @@ import { Vector3 } from 'three'
 import { $, state, beamHeight } from './state.js'
 import { renderer, view, render } from './viewer.js'
 import { refresh } from './refresh.js'
-import { zoneAt, visibleSurface, surfaceLevel, stakeGrid, stakeInstruction, hitSurface } from '../calc/surfaces.js'
+import { zoneAt, visibleSurface, surfaceLevel, stringLevel, stakeGrid, stakeInstruction, hitSurface } from '../calc/surfaces.js'
 import { tape, tenth, coordinates } from '../calc/format.js'
 
 // The three layer checkboxes in this panel mirror the main layer toggles.
@@ -11,8 +11,8 @@ const MIRRORS = { seePaving: 'paving', seeMortar: 'mortar', seeBase: 'layers' }
 
 export const measuringSurface = () => $('measure').checked && $('kind').value === 'aggregate'
 export const isStakeMode = () => $('surfaceReading').value === 'stakes'
-// String line height in stake mode, otherwise the surface itself.
-export const readingLevel = (p, x, y, zone) => surfaceLevel(p, x, y, zone) + (isStakeMode() ? state.block : 0)
+// String line height in stake mode (fixed above finished paving), otherwise the visible surface.
+export const readingLevel = (p, x, y, zone) => isStakeMode() ? stringLevel(p, x, y, zone, state.stringOffset) : surfaceLevel(p, x, y, zone)
 // Grid divisions from an input, clamped to 1-12.
 export const divisions = id => Math.min(12, Math.max(1, Math.round(+$(id).value || 1)))
 
@@ -28,14 +28,14 @@ export function renderSurfacePanel() {
   const stakes = isStakeMode()
   $('blockRow').hidden = !stakes
   $('stakeGuide').hidden = !stakes
-  $('stakeGuide').textContent = stakeInstruction(surface, depth, state.block)
+  $('stakeGuide').textContent = stakeInstruction(surface, depth, state.stringOffset)
   $('aggAreaHead').textContent = stakes ? 'Stake / area' : 'Area'
   $('aggLevelHead').textContent = stakes ? 'Line level' : 'Level'
   $('aggTapeHead').textContent = stakes ? 'Laser to string' : 'Tape'
   $('aggSurfaceTapeHead').hidden = !stakes
-  $('legend').textContent = (stakes ? 'Laser ↓ to string-line mark · ' + state.block + ' mm above ' + surface.toLowerCase() : surface)
+  $('legend').textContent = (stakes ? 'Laser ↓ to string-line mark · ' + surface.toLowerCase() + ' ' + (state.stringOffset + depth) + ' mm below the string' : surface)
     + ' · Tap for a reading · (0, 0) at house corner · mm'
-  $('aggTitle').textContent = surface + ' · ' + depth + ' mm below finished paving · beam ' + tenth(beam) + ' mm from A' + (stakes ? ' · ' + state.block + ' mm block' : '')
+  $('aggTitle').textContent = surface + ' · ' + depth + ' mm below finished paving · beam ' + tenth(beam) + ' mm from A' + (stakes ? ' · string ' + state.stringOffset + ' mm above paving' : '')
 
   const field = $('aggSpot')
   field.textContent = 'Tap the model for a reading. Drag to rotate.'
@@ -45,12 +45,12 @@ export function renderSurfacePanel() {
     else {
       const level = surfaceLevel(p, x, y, zone)
       field.textContent = zone + ' ' + coordinates(x, y) + ' · surface level ' + tenth(level) + ' mm from A · '
-        + (stakes ? 'laser to string ' + tape(level + state.block, beam) + ' · laser to surface ' + tape(level, beam) : 'tape ' + tape(level, beam))
+        + (stakes ? 'laser to string ' + tape(stringLevel(p, x, y, zone, state.stringOffset), beam) + ' · laser to surface ' + tape(level, beam) : 'tape ' + tape(level, beam))
     }
   }
 
   // The table only changes with these inputs.
-  const key = JSON.stringify([p, beam, $('aggX').value, $('aggY').value, stakes, state.block])
+  const key = JSON.stringify([p, beam, $('aggX').value, $('aggY').value, stakes, state.stringOffset])
   if (key === lastTable) return
   lastTable = key
   $('aggRows').innerHTML = stakeGrid(divisions('aggX'), divisions('aggY')).map(([x, y, zone, id]) => {
@@ -92,10 +92,10 @@ export function initSurfacePanel() {
       refresh()
     } else render()
   }
-  $('stakeBlock').onchange = () => {
-    const raw = $('stakeBlock').value, n = Number(raw)
-    if (raw !== '' && Number.isFinite(n) && n >= 0) state.block = n
-    $('stakeBlock').value = state.block
+  $('stringOffset').onchange = () => {
+    const raw = $('stringOffset').value, n = Number(raw)
+    if (raw !== '' && Number.isFinite(n) && n >= 0) state.stringOffset = n
+    $('stringOffset').value = state.stringOffset
     render()
   }
   for (const id of ['aggX', 'aggY', 'showGrid', 'showValues', 'gridCoords']) $(id).onchange = () => {

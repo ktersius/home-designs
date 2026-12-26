@@ -96,8 +96,9 @@ test('surface zones, levels and tap hit-testing', () => {
 test('string-line stakes', () => {
   const ids = stakeGrid(3, 2).map(s => s[3])
   assert(ids.includes('A1') && ids.includes('A4') && ids.includes('L1') && ids.includes('R1'))
-  assert.match(stakeInstruction('Prepared ground', 120, 120), /String line equals finished paving/)
-  assert.match(stakeInstruction('Prepared ground', 120, 150), /String line is 30 mm above finished paving/)
+  assert.match(stakeInstruction('Prepared ground', 120, 0), /string is at finished paving.*Prepared ground is 120 mm below the string/)
+  assert.match(stakeInstruction('Compacted GAP20', 60, 30), /string is 30 mm above finished paving.*Compacted GAP20 is 90 mm below the string/)
+  assert.match(stakeInstruction('Finished paving', 0, 0), /Finished paving is at the string/)
 })
 
 test('GAP20 areas', () => {

@@ -8,8 +8,8 @@ export const state = {
   params: { flat: false },
   // Ground-level inputs in the Excavation panel: front left, front right, centre (optional), strip depth.
   levelInputs: [],
-  // String-line measuring block (mm) for stake mode.
-  block: 120,
+  // Stake mode: string-line height above finished paving (mm).
+  stringOffset: 0,
   // Plan point [x, y] last tapped in Surface levels, or null.
   spot: null,
   activeTab: 'View',

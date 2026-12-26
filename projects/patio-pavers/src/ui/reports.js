@@ -87,7 +87,7 @@ export function makeReport(type) {
         .map(([x, y, zone]) => row([zone, tenth(x), tenth(y), ...[0, 37, 60, 60 + p.base].map(depth => tape(baseTop(p, x, y, zone) + ABOVE_BASE - depth, beam))])).join('')
       const [surface, depth] = visibleSurface(p)
       const stakes = isStakeMode()
-        ? '<h3>String-line stake marks · ' + state.block + ' mm block</h3><p>Target: ' + surface + '. ' + stakeInstruction(surface, depth, state.block) + '</p>'
+        ? '<h3>String-line stake marks · string ' + state.stringOffset + ' mm above finished paving</h3><p>Target: ' + surface + '. ' + stakeInstruction(surface, depth, state.stringOffset) + '</p>'
           + table(['Stake / area', 'X', 'Y', 'Line level', 'Laser to string', 'Laser to surface'], stakeGrid(divisions('aggX'), divisions('aggY')).map(([x, y, zone, id]) => row([id + ' · ' + zone, tenth(x), tenth(y), tenth(readingLevel(p, x, y, zone)), tape(readingLevel(p, x, y, zone), beam), tape(surfaceLevel(p, x, y, zone), beam)])).join(''))
         : ''
       return origin + '<h3>Sleeper tops</h3>' + table(['ID', 'Joint', 'X', 'Y', 'Height', 'Tape'], sleeperTops)
