@@ -76,7 +76,7 @@ test('sleeper stock, reports and reset', () => {
   el.extra.checked = false; el.extra.onchange()
   assert.match(el.summary.innerHTML, /11 sleeper pieces/)
   el.reset.onclick()
-  assert.match(el.summary.innerHTML, /15 sleeper pieces/)
+  assert.match(el.summary.innerHTML, /14 sleeper pieces/)
 })
 
 test('workspace is saved on pagehide and restored on load', () => {

@@ -46,17 +46,34 @@ test('paver layout: 40 main, 4 left entry, 6 landing; 10 mm joints', () => {
   close(2 * half * Math.hypot(1, p.pathFall / 6250), 580, 1e-9)
 })
 
-test('timbers: 15 pieces with ids, 11 without the second course', () => {
-  assert.deepEqual(Object.keys(setout(p).boards), ['S', 'F', 'S2', 'F2', 'E', 'P1', 'P2', 'P3', 'G', 'L', 'R', 'H', 'H2', 'T', 'T2'])
+test('timbers: 14 pieces with ids, 11 without the second course', () => {
+  assert.deepEqual(Object.keys(setout(p).boards), ['S', 'F', 'S2', 'E', 'P1', 'P2', 'P3', 'G', 'L', 'R', 'H', 'H2', 'T', 'T2'])
   assert.equal(Object.keys(setout({ ...p, extra: false }).boards).length, 11)
-  assert.equal(Object.keys(setout({ ...p, flat: true }).boards).length, 16)
+  assert.equal(Object.keys(setout({ ...p, flat: true }).boards).length, 15)
+})
+
+test('side joints are staggered between the courses', () => {
+  const { H, S, H2, S2 } = setout(p).boards
+  assert.equal(H[2][1], 750) // H / S joint
+  assert.equal(H2[2][1], 2310) // H2 / S2 joint, 1,560 mm away
+  assert(H2[0][1] < H[2][1] && H2[2][1] > H[2][1])
+  assert.deepEqual([blankLength('H2', H2), blankLength('S2', S2)], [2335, 775])
+})
+
+test('landing: T at the stair end, two whole rows then the cut row', () => {
+  const { T, E } = setout(p).boards
+  assert.deepEqual([T[0][1], T[2][1]], [1855, 1930])
+  const landing = buildModel(p).filter(s => s.kind === 'paver').slice(44).map(s => s.polygons[0].vertices.map(([, y]) => 2100 - y))
+  for (const ys of landing.slice(0, 4)) assert.equal(Math.max(...ys) - Math.min(...ys), 600)
+  assert.equal(Math.min(...landing[4]), 3160) // cut row starts 10 mm after the second row
+  assert.equal(blankLength('E', E), 1555) // 1,532.1 on plan from 1,930 to the path sleeper + 20 trim
 })
 
 test('set-out tapes from a 140 mm beam', () => {
   const tapes = Object.fromEntries(setout(p).points.map(([id, , , , z]) => [id, beamDown(z, 140)]))
   assert.equal(tapes.A, '40')
   assert.equal(tapes.D, '330')
-  assert.equal(tapes.AC, '148.7')
+  assert.equal(tapes.AC, '142.7') // S at T: 74 - 125 × 4965 / 6250 + 2% × (3060 - 1930) = -2.7
   assert.equal(tape(150, 140), '↑ 10 above mm')
 })
 
@@ -86,8 +103,8 @@ test('GAP20 areas', () => {
   const areas = areaSummary()
   close(areas.Main, 14.963, 0.0005)
   close(areas.Left, 1.178, 0.0005)
-  close(areas.Landing, 1.564, 0.0005)
-  close(areas.Total * p.base / 1000, 1.062, 0.0005)
+  close(areas.Landing, 1.927, 0.0005) // 1.564 before T moved, + 1.21 m × 0.3 m
+  close(areas.Total * p.base / 1000, 1.084, 0.0005)
 })
 
 test('cut and fill match analytic volumes', () => {
@@ -104,7 +121,7 @@ test('cut and fill match analytic volumes', () => {
 
 test('paver cut depths', () => {
   assert.deepEqual(leftCuts(p).map(([a, b]) => [round1(a.depth), round1(b.depth)]), [[393.7, 333.6], [332.6, 272.6]])
-  assert.deepEqual(landingCuts(p).map(c => [c.width, round1(c.depth0), round1(c.depth1)]), [[600, 427, 367.1], [580, 366, 308.1]])
+  assert.deepEqual(landingCuts(p).map(c => [c.width, round1(c.depth0), round1(c.depth1)]), [[600, 412, 352.1], [580, 351, 293.1]])
 })
 
 test('path: whole boards at both ends, P2 cut to suit between them', () => {

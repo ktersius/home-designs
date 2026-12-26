@@ -2,7 +2,7 @@
 // Returns [{ id?, kind, color: [r, g, b], polygons: [{ vertices: [[x, y, z] × 3] }] }] in three.js world
 // coordinates. Timber solids carry the sleeper id (S, F, E, P1 ... T2) used by setout.js and the cut list.
 import {
-  WIDTH, MAIN, LEFT_ENTRY, LANDING, TIMBER_ROW, JOINT, PAVER, SLANTED_SLEEPER, SLEEPER_WIDTH, SLEEPER_HEIGHT,
+  WIDTH, MAIN, LEFT_ENTRY, LANDING, STAIR_END, SIDE_JOINT, TIMBER_ROW, JOINT, PAVER, SLANTED_SLEEPER, SLEEPER_WIDTH, SLEEPER_HEIGHT,
   PAVER_THICKNESS, MORTAR_THICKNESS, ABOVE_BASE, LANDING_COLUMNS,
   toWorld, pathEdge, innerPathEdge, pathLevel, edgingLevel, entryLevel, patioLevel, leftEntryLevel, sideSleeperLevel,
   landingHalfWidth,
@@ -91,25 +91,21 @@ export function buildModel(p) {
     paver(JOINT + col * pitch, pitch + col * pitch, 3675, pathGap, leftEntry)
   }
 
-  // Right entry landing: two rows of 442.5 mm pieces, then cut pieces down to the path sleepers.
+  // Right entry landing: two rows of whole pavers, then cut pieces down to the path sleepers.
   const half = landingHalfWidth(p)
-  const rowDepth = 885 / 2
   const span = column => [column.centre - column.half(half), column.centre + column.half(half)]
   for (let row = 0; row < 2; row++) {
-    const y = 2240 + row * (rowDepth + JOINT)
-    for (const column of LANDING_COLUMNS) paver(...span(column), y, y + rowDepth, entry, COLORS.entryPaver)
+    const y = LANDING.top + JOINT + row * pitch
+    for (const column of LANDING_COLUMNS) paver(...span(column), y, y + PAVER, entry, COLORS.entryPaver)
   }
-  for (const column of LANDING_COLUMNS) paver(...span(column), 3145, pathGap, entry, COLORS.entryPaver)
+  for (const column of LANDING_COLUMNS) paver(...span(column), LANDING.joint + JOINT, pathGap, entry, COLORS.entryPaver)
 
   // Sleepers. S runs beside the stair garden, F and G along the patio front, P1-P3 along the path,
   // L and R down the sides of the entries, E at the far right, H at the house end of S and T across the stair end.
-  // With p.extra a second course (S2, F2, H2, T2) sits directly below.
-  sleeper('S', 4890, 4965, 750, MAIN.depth, patio, runColor)
+  // With p.extra a second course (S2, H2, T2) sits directly below.
+  sleeper('S', 4890, 4965, SIDE_JOINT.top, MAIN.depth, patio, runColor)
   sleeper('F', 3265, 4965, MAIN.depth, TIMBER_ROW, patio, runColor)
-  if (p.extra) {
-    sleeper('S2', 4890, 4965, 750, MAIN.depth, lowered(patio), COLORS.lowerCourse)
-    sleeper('F2', 4355, 4965, MAIN.depth, TIMBER_ROW, lowered(patio), COLORS.lowerCourse)
-  }
+  if (p.extra) sleeper('S2', 4890, 4965, SIDE_JOINT.lower, MAIN.depth, lowered(patio), COLORS.lowerCourse)
   sleeper('E', LANDING.right, WIDTH, LANDING.top, innerPathEdge, entry)
   // Path sleepers: whole boards where the run allows, with square joints between them; see path.js.
   if (p.only || p.wood) for (const run of pathSleepers(p)) block('timber', pathCorners(p, run).map(c => toWorld(...c)), COLORS.timber, run.id)
@@ -121,13 +117,13 @@ export function buildModel(p) {
   // Garden bed soil between L and R, recessed below the timber tops.
   if (!p.only && p.fill) solids.push(gardenBed(p))
 
-  sleeper('H', 4890, 4965, 0, 750, patio)
-  if (p.extra) sleeper('H2', 4890, 4965, 0, 750, lowered(patio), COLORS.lowerCourse)
-  sleeper('T', LANDING.left, WIDTH, 2155, LANDING.top, entry, returnColor)
-  if (p.extra) sleeper('T2', LANDING.left, WIDTH, 2155, LANDING.top, lowered(entry), COLORS.lowerCourse)
+  sleeper('H', 4890, 4965, 0, SIDE_JOINT.top, patio)
+  if (p.extra) sleeper('H2', 4890, 4965, 0, SIDE_JOINT.lower, lowered(patio), COLORS.lowerCourse)
+  sleeper('T', LANDING.left, WIDTH, STAIR_END, LANDING.top, entry, returnColor)
+  if (p.extra) sleeper('T2', LANDING.left, WIDTH, STAIR_END, LANDING.top, lowered(entry), COLORS.lowerCourse)
 
   // Stair garden soil: from the downpipe ground level at the wall to clearBed below the stair concrete.
-  if (p.fill) prism('soil', LANDING.left, WIDTH, 0, 2155, (x, y) => p.datum - p.pipe + (p.pipe - p.stairTape - p.clearBed) * y / 2155, 355, COLORS.soil)
+  if (p.fill) prism('soil', LANDING.left, WIDTH, 0, STAIR_END, (x, y) => p.datum - p.pipe + (p.pipe - p.stairTape - p.clearBed) * y / STAIR_END, 355, COLORS.soil)
 
   if (p.survey && !p.only) {
     prism('survey', 0, WIDTH, 0, 12, p.datum + 2, 4, COLORS.surveyBeam)

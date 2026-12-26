@@ -2,7 +2,7 @@
 import { $, state, beamHeight } from './state.js'
 import { CROSS_SCALE } from '../model/params.js'
 import { setout, CORNER_NAMES } from '../model/setout.js'
-import { MAIN, WIDTH, STOCK_BOARDS, ABOVE_BASE } from '../model/site.js'
+import { MAIN, WIDTH, STOCK_BOARDS, ABOVE_BASE, STAIR_END, LANDING } from '../model/site.js'
 import { areaSummary, rearGround, earthTotals } from '../calc/earthworks.js'
 import { cutPlan, cutList } from '../calc/timber.js'
 import { leftCuts, landingCuts } from '../calc/cuts.js'
@@ -87,7 +87,7 @@ export function updateBedSection() {
   const wall = p.datum - p.pipe - ref // soil at the house wall
   const end = -p.clearBed // soil at the stair end
   const top = p.patio - 4965 * p.cross / 6250 + 30.6 * p.grade - ref // S top at the house end
-  const far = top - 21.55 * p.grade // S top 2,155 mm out, at T
+  const far = top - STAIR_END / 100 * p.grade // S top at T, STAIR_END mm out
   const low = p.bed - p.pathFall * (p.flat ? 4965 : 6250) / 6250 - ref // T at the concrete side
   const inner = p.bed - p.pathFall * 4965 / 6250 - ref // T at S
   const deep = Math.max(top - wall, far - end, inner - end, low - end)
@@ -96,12 +96,12 @@ export function updateBedSection() {
   const bar = (a, c, k, color) => `<path fill="${color}" stroke="#fff" d="M16 ${y(a - k)} L247 ${y(c - k)} v38 L16 ${y(a - k) + 38}Z"/>`
   $('cutaway').innerHTML = `<svg viewBox="0 0 320 188" fill="#183e3b" font-family="system-ui" font-size="11"><text x="15" y="17">House</text><text x="302" y="17" text-anchor="end">Stair end · mm</text>
 ${bar(top, far, 0, '#087a71')}${p.extra ? bar(top, far, 200, '#78442d') : ''}
-<path stroke="white" d="M96 ${y(top - 7.5 * p.grade)}v${depth * 0.19}"/>
-<g fill="white" font-weight="bold"><text x="43" y="47">H</text><text x="152" y="52">S</text>${p.extra ? '<text x="43" y="82">H2</text><text x="152" y="87">S2</text>' : ''}</g>
+<path stroke="white" d="M${16 + 750 * 231 / STAIR_END} ${y(top - 7.5 * p.grade)}v38"/>
+<g fill="white" font-weight="bold"><text x="43" y="47">H</text><text x="152" y="52">S</text>${p.extra ? '<text x="110" y="84">H2 · joint with S2 at 2,310 is past T</text>' : ''}</g>
 <path d="M16 ${y(wall)}L247 ${y(end)}V140H16Z" fill="#c5a475" fill-opacity=".68" stroke="#84623b"/>
 <path d="M247 78h63v12h-63" fill="#acbabd"/><path stroke="#184c4b" stroke-dasharray="3 3" d="M10 78H310"/><text x="253" y="71">0 slab</text>
 <text x="21" y="134">Soil ${signed(wall)}</text><text x="235" y="134" text-anchor="end">Soil ${signed(end)}</text>
-<text x="16" y="158">750 + 1,405 mm along the garden</text><text x="16" y="176">Vertical scale enlarged · concrete = 0</text></svg>`
+<text x="16" y="158">750 + ${(STAIR_END - 750).toLocaleString('en-NZ')} mm along the garden</text><text x="16" y="176">Vertical scale enlarged · concrete = 0</text></svg>`
   $('checkBed').innerHTML = `<b>${p.extra ? 'Two courses · 400 mm' : 'One course · 200 mm'}</b><br>At the bed end, S stands ${Math.round(far - end)} mm above soil. T follows the entry, ${signed(low)} mm at the concrete side and ${signed(inner)} mm at S.<br>${depth < deep ? 'Timber falls short by ' : 'Minimum depth below soil is '}${Math.round(Math.abs(depth - deep))} mm along the bed.${end >= 0 ? ' Check soil height against concrete.' : ''} <br>Check the step between entry and concrete. This model leaves it in place.`
 }
 
@@ -126,9 +126,9 @@ export function updateStepSummary() {
   // Height of the patio surface above the entry surface at (x, y).
   const rise = (x, y) => p.patio - p.bed + (p.pathFall * (p.flat ? 4965 : x) - p.cross * x) / 6250 + (3060 - y) * p.grade / 100
   const range = (a, b) => Math.min(a, b).toFixed(1) + '–' + Math.max(a, b).toFixed(1)
-  const edges = [['Side riser', rise(4965, 3135), rise(4965, 2230)], ['T to entry paving', 0, 0]]
+  const edges = [['Side riser', rise(4965, 3135), rise(4965, LANDING.top)], ['T to entry paving', 0, 0]]
   const highest = Math.max(...edges.flatMap(edge => edge.slice(1)))
-  $('summary').innerHTML = '<p><b>' + (Object.keys(setout(p).boards).length + ' sleeper pieces · ' + (p.extra ? '4 doubled runs' : 'all single')) + '</b></p><table><tr><th>Step edge</th><th>Drop (mm)</th></tr>'
+  $('summary').innerHTML = '<p><b>' + (Object.keys(setout(p).boards).length + ' sleeper pieces · ' + (p.extra ? '3 doubled runs' : 'all single')) + '</b></p><table><tr><th>Step edge</th><th>Drop (mm)</th></tr>'
     + edges.map(([name, a, b]) => '<tr><td>' + name + '</td><td>' + range(a, b) + '</td></tr>').join('')
     + '</table><p>Across the entry risers, a single sleeper ' + (highest > 200 ? 'falls short by ' + (highest - 200).toFixed(1) + ' mm' : 'extends ' + (200 - highest).toFixed(1) + ' mm below the lower surface')
     + '. This is geometric overlap only. ' + (p.base + 60) + ' mm paving build-up.</p>'

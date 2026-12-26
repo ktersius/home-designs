@@ -12,7 +12,7 @@ export const CROSS_SCALE = 62.5 // 6,250 mm / 100: converts a mm drop across the
 const layer = (name, caption) => ({ name, caption, type: 'checkbox', initial: true, panel: 'layersPanel', layer: true })
 
 export const PARAMETERS = [
-  { name: 'extra', type: 'checkbox', caption: 'Stack H, S, T and front F end', initial: true, panel: 'bedControls' },
+  { name: 'extra', type: 'checkbox', caption: 'Stack H, S and T', initial: true, panel: 'bedControls' },
   { name: 'stairTape', type: 'float', caption: 'Stair concrete tape (mm)', initial: 415, panel: 'surveyInputs', survey: true },
   { name: 'clearBed', type: 'float', caption: 'Soil below concrete (mm)', initial: 40, panel: 'bedControls' },
   { name: 'highlight', type: 'checkbox', caption: 'Highlight continuous runs and returns', initial: false, panel: 'layersPanel', hidden: true },

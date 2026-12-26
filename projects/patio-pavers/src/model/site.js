@@ -26,8 +26,16 @@ export const ABOVE_BASE = PAVER_THICKNESS + MORTAR_THICKNESS // 60 mm from finis
 
 export const MAIN = { right: 4890, depth: 3060 } // main paved field: 8 × 5 pavers from (0, 0)
 export const LEFT_ENTRY = { right: 1230 } // paved strip between the main field and the path at the left
-export const LANDING = { left: 4965, right: 6175, top: 2230, joint: 3135 } // right entry beside the stair garden
+// Right entry beside the stair garden. T runs across the stair end from STAIR_END to LANDING.top. Two rows of
+// whole 600 pavers fill LANDING.top + 10 to LANDING.joint; one angled cut row runs from joint + 10 to 10 mm short
+// of the path sleepers.
+export const STAIR_END = 1855
+const LANDING_TOP = STAIR_END + SLEEPER_WIDTH
+export const LANDING = { left: 4965, right: 6175, top: LANDING_TOP, joint: LANDING_TOP + JOINT + 2 * PAVER + JOINT }
 export const TIMBER_ROW = 3135 // path-side face of sleepers G and F
+// Joints along the H / S side (x 4,890-4,965), staggered so each top joint is screwed into a whole lower piece:
+// H 0-750 and S 750-3,060 on top; H2 0-2,310 and S2 2,310-3,060 below.
+export const SIDE_JOINT = { top: 750, lower: 2310 }
 
 // Thickness of a 75 mm sleeper measured along y when it runs parallel to the slanted path edge.
 export const SLANTED_SLEEPER = SLEEPER_WIDTH * Math.sqrt(1.01)
