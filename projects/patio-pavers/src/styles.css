@@ -470,6 +470,16 @@ header h1 {
   justify-content: space-between;
   margin: 0 0 14px;
 }
+#versionPick {
+  width: auto;
+  font: 600 12px system-ui;
+  color: inherit;
+  background: var(--hint);
+  border: 0;
+  padding: 5px 9px;
+  border-radius: 20px;
+  cursor: pointer;
+}
 small {
   font: 600 12px system-ui;
   background: var(--hint);

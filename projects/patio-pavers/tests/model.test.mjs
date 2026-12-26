@@ -11,6 +11,7 @@ import { cutPlan, cutList, blankLength } from '../src/calc/timber.js'
 import { pathSleepers, pathExtent } from '../src/model/path.js'
 import { leftCuts, landingCuts } from '../src/calc/cuts.js'
 import { beamDown, tape } from '../src/calc/format.js'
+import { versionHref } from '../src/ui/versions.js'
 
 const p = defaultParams()
 const close = (actual, expected, tolerance = 0.05) => assert(Math.abs(actual - expected) < tolerance, actual + ' ≉ ' + expected)
@@ -150,4 +151,13 @@ test('sleeper blanks include plumb end cuts and fit 11 boards', () => {
     assert(bins.length <= 11 && bins.every(b => b.cuts[0].whole ? b.left === 0 && b.cuts.length === 1 : b.left >= 0 && b.left + b.cuts.reduce((a, c) => a + c.mm + 4, 0) === 2400))
   }
   assert.equal(cutPlan(cutList(p)).length, 10) // one spare
+})
+
+test('version picker links work on the site and in the repository', () => {
+  assert.equal(versionHref('v23', '/home-designs/patio/'), 'v23/index.html')
+  assert.equal(versionHref('v22', '/home-designs/patio/v23/'), '../v22/index.html')
+  assert.equal(versionHref('latest', '/home-designs/patio/v23/'), '../index.html')
+  assert.equal(versionHref('v23', '/projects/patio-pavers/index.html'), 'versions/v23/index.html')
+  assert.equal(versionHref('v22', '/projects/patio-pavers/versions/v23/index.html'), '../v22/index.html')
+  assert.equal(versionHref('latest', '/projects/patio-pavers/versions/v23/index.html'), '../../index.html')
 })
