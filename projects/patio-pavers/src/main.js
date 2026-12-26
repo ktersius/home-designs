@@ -9,6 +9,7 @@ import { initBeamControls } from './ui/beam.js'
 import { initReports } from './ui/reports.js'
 import { initMenuAndFullScreen, restoreWorkspace, saveWorkspace } from './ui/workspace.js'
 import { refresh } from './ui/refresh.js'
+import { initVersionPicker } from './ui/versions.js'
 
 initViewer()
 onRender(drawOverlay)
@@ -26,6 +27,7 @@ initTabs()
 initReports()
 initMenuAndFullScreen()
 initResetButtons()
+initVersionPicker()
 
 refresh()
 setView('Isometric')

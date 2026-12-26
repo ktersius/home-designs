@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   Page markup for the patio model. scripts/build.mjs inlines styles.css and the
-  bundled main.js into ../index.html and replaces {{VERSION}} and {{TITLE}}.
+  bundled main.js into ../index.html and replaces {{VERSION}}, {{TITLE}} and {{VERSION_OPTIONS}}.
   Elements with an id are looked up from src/ui/*.js through $('id').
 -->
 <html>
@@ -37,7 +37,7 @@
 </main>
 <aside id="sidebar">
   <header>
-    <h1>Patio pavers <small>V{{VERSION}}</small></h1>
+    <h1>Patio pavers <select id="versionPick" aria-label="Model version"><option value="" selected>V{{VERSION}}</option>{{VERSION_OPTIONS}}<option value="latest">Latest</option></select></h1>
     <div id="tabs">
       <button id="tabView">View</button><button id="tabMeasure">Measure</button
       ><button id="tabConfigure">Configure</button>

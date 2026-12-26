@@ -2,7 +2,7 @@
 
 The current model is `index.html`, a generated single-file page. Edit `src/`, then run `npm run build` and commit `src/` and `index.html` together. CI runs `npm run check` and fails when `index.html` is stale.
 
-`versions/vNN/` folders are frozen releases: their HTML, Blender files and scripts stay as they were released. `npm run release` freezes the working copy into the next folder and bumps `src/version.js`. Run it only when the user asks for a new version.
+`versions/vNN/` folders are frozen releases: their HTML, Blender files and scripts stay as they were released. `npm run release` freezes the working copy into the next folder and bumps `src/version.js`. Run it only when the user asks for a new version. The header's version picker lists the `versions/vNN/` folders at build time; `ui/versions.js` resolves its links for both the published site and the repository layout.
 
 ## Source map
 
