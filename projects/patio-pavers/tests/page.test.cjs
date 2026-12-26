@@ -23,27 +23,28 @@ test('surface levels and string-line stakes', () => {
   el.surfaceReading.onchange()
   assert(!el.seePaving.checked && !el.seeMortar.checked && !el.seeBase.checked)
   assert.equal(el.aggSurfaceTapeHead.hidden, false)
-  assert.match(el.stakeGuide.textContent, /String line equals finished paving/)
+  assert.match(el.stakeGuide.textContent, /string is at finished paving.*Prepared ground is 120 mm below the string/)
   row('A1 · Main', 0, 0, 135.2, '↓ 4.8 mm')
   row('A4 · Main', 4890, 0, 37.4, '↓ 102.6 mm')
   assert(labels.includes('A1 · String ↓ 4.8'))
   assert(labels.includes('Surface ↓ 124.8'))
 
-  el.stakeBlock.value = '150'; el.stakeBlock.onchange()
+  el.stringOffset.value = '30'; el.stringOffset.onchange()
   row('A1 · Main', 0, 0, 165.2, '↑ 25.2 above mm')
-  el.stakeBlock.value = '-1'; el.stakeBlock.onchange()
-  assert.equal(+el.stakeBlock.value, 150)
-  el.stakeBlock.value = '120'; el.stakeBlock.onchange()
+  el.stringOffset.value = '-1'; el.stringOffset.onchange()
+  assert.equal(+el.stringOffset.value, 30)
+  el.stringOffset.value = '0'; el.stringOffset.onchange()
 
   // Moving the beam changes tape readings, not levels.
   el.mount.value = 'manual'; el.mount.onchange()
   el.beam.value = '200'; el.beam.oninput()
   row('A1 · Main', 0, 0, 135.2, '↓ 64.8 mm')
-  // Each layer with its matching block keeps the string at finished paving.
-  for (const [id, block] of [['seeBase', '60'], ['seeMortar', '37'], ['seePaving', '0']]) {
+  // Switching layers on changes only the surface reading; the string stays at finished paving.
+  for (const [id, surface, gap, toSurface] of [['seeBase', 'Compacted GAP20', 60, '↓ 124.8 mm'], ['seeMortar', 'Top of mortar', 37, '↓ 101.8 mm'], ['seePaving', 'Finished paving', 0, '↓ 64.8 mm']]) {
     el[id].checked = true; el[id].onchange()
-    el.stakeBlock.value = block; el.stakeBlock.onchange()
     row('A1 · Main', 0, 0, 135.2, '↓ 64.8 mm')
+    assert(el.aggRows.innerHTML.includes('<td>↓ 64.8 mm</td><td>' + toSurface + '</td>'))
+    assert.match(el.stakeGuide.textContent, gap ? new RegExp(surface + ' is ' + gap + ' mm below the string') : /Finished paving is at the string/)
   }
 
   for (const type of ['pointerdown', 'pointerup']) listeners[type][0]({ isPrimary: true, clientX: 475, clientY: 330 })
